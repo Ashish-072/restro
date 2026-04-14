@@ -1,0 +1,572 @@
+{% extends 'mainapp/base.html'%}
+{% load static %}
+{% block title %}
+    Restro-home
+{% endblock %}
+{% load static %}
+{% block content%}
+
+<style>
+    /* ===== PAGE BANNER ===== */
+    .page-banner {
+      background-image: url('https://images.unsplash.com/photo-1414235077428-338989a2e8c0?w=1600&q=80');
+      background-size: cover;
+      background-position: center;
+      padding: 100px 0;
+      position: relative;
+    }
+
+    .page-banner::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.65);
+    }
+
+    .page-banner .container-fluid {
+      position: relative;
+      z-index: 1;
+    }
+
+    .page-banner h1 {
+      color: #fff;
+      font-size: 52px;
+      font-weight: 700;
+      margin-bottom: 12px;
+    }
+
+    .page-banner h1 span {
+      color: #e07b39;
+    }
+
+    .breadcrumb {
+      background: transparent;
+      padding: 0;
+      margin: 0;
+    }
+
+    .breadcrumb-item a {
+      color: #e07b39;
+      font-size: 14px;
+    }
+
+    .breadcrumb-item.active {
+      color: #ccc;
+      font-size: 14px;
+    }
+
+    .breadcrumb-item + .breadcrumb-item::before {
+      color: #888;
+    }
+
+
+</style>
+
+<!-- ==========================================
+     PAGE BANNER
+========================================== -->
+<div class="row">
+    <div class="col-sm-12 p-0">
+        <div class="page-banner">
+  <div class="container-fluid px-4">
+    <div class="row">
+      <div class="col-12">
+        <h1>Our <span>Gallery</span></h1>
+        <nav aria-label="breadcrumb">
+          <ol class="breadcrumb">
+            <li class="breadcrumb-item"><a href="restaurant-homepage.html">Home</a></li>
+            <li class="breadcrumb-item active">Gallery</li>
+          </ol>
+        </nav>
+      </div>
+    </div>
+  </div>
+</div>
+    </div>
+</div>
+
+
+<!-- ==========================================
+     GALLERY SECTION
+========================================== -->
+<div class="row">
+    <div class="col-sm-12 p-0">
+        <div class="gallery-section">
+  <div class="container-fluid px-4">
+
+    <!-- Heading Row -->
+    <div class="row justify-content-center text-center mb-4">
+      <div class="col-12 col-lg-6">
+        <p class="orange" style="font-size:13px; text-transform:uppercase; letter-spacing:2px; font-weight:500;">
+          <i class="fas fa-images me-2"></i> Food Gallery
+        </p>
+        <h2 class="section-title" style="color:#fff;">A Feast for <span class="orange">the Eyes</span></h2>
+        <p class="section-sub">Explore our dishes, interiors, events and the team behind the magic</p>
+      </div>
+    </div>
+
+    <!-- Filter Buttons Row -->
+    <div class="row justify-content-center mb-5">
+      <div class="col-12 col-lg-9">
+        <div class="d-flex flex-wrap justify-content-center gap-2">
+          <button class="filter-btn active" data-filter="all">
+            <i class="fas fa-border-all me-1"></i> All
+          </button>
+          <button class="filter-btn" data-filter="food">
+            <i class="fas fa-utensils me-1"></i> Food
+          </button>
+          <button class="filter-btn" data-filter="starters">
+            <i class="fas fa-pepper-hot me-1"></i> Starters
+          </button>
+          <button class="filter-btn" data-filter="mains">
+            <i class="fas fa-drumstick-bite me-1"></i> Mains
+          </button>
+          <button class="filter-btn" data-filter="desserts">
+            <i class="fas fa-ice-cream me-1"></i> Desserts
+          </button>
+          <button class="filter-btn" data-filter="drinks">
+            <i class="fas fa-wine-glass me-1"></i> Drinks
+          </button>
+          <button class="filter-btn" data-filter="interior">
+            <i class="fas fa-chair me-1"></i> Interiors
+          </button>
+          <button class="filter-btn" data-filter="team">
+            <i class="fas fa-users me-1"></i> Team
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Gallery Grid Row -->
+    <div class="row g-3" id="galleryGrid">
+
+      <!-- Row 1 — large + 2 stacked -->
+      <div class="col-12 col-md-6 col-lg-4 gal-item" data-cat="food mains">
+        <div class="gal-wrap" onclick="openLightbox(0)">
+          <img src="{% static 'img/gallery1.jpg'%}"
+            alt="Signature Platter" class="gal-img tall"/>
+          <div class="gal-overlay">
+            <i class="fas fa-expand-alt"></i>
+            <span>Signature Platter</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-12 col-md-6 col-lg-4">
+        <div class="row g-3">
+          <div class="col-12 gal-item" data-cat="food starters">
+            <div class="gal-wrap" onclick="openLightbox(1)">
+              <img src="{% static 'img/gallery2.jpg'%}"
+                alt="Prawn Ceviche" class="gal-img"/>
+              <div class="gal-overlay">
+                <i class="fas fa-expand-alt"></i>
+                <span>Prawn Ceviche</span>
+              </div>
+            </div>
+          </div>
+          <div class="col-12 gal-item" data-cat="food desserts">
+            <div class="gal-wrap" onclick="openLightbox(2)">
+              <img src="{% static 'img/dish3.jpg'%}"
+                alt="Rose Pavlova" class="gal-img"/>
+              <div class="gal-overlay">
+                <i class="fas fa-expand-alt"></i>
+                <span>Rose Pavlova</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-12 col-md-6 col-lg-4">
+        <div class="row g-3">
+          <div class="col-12 gal-item" data-cat="interior">
+            <div class="gal-wrap" onclick="openLightbox(3)">
+              <img src="{% static 'img/gallery10.jpg'%}"
+                alt="Restaurant Interior" class="gal-img"/>
+              <div class="gal-overlay">
+                <i class="fas fa-expand-alt"></i>
+                <span>Dining Area</span>
+              </div>
+            </div>
+          </div>
+          <div class="col-12 gal-item" data-cat="food mains">
+            <div class="gal-wrap" onclick="openLightbox(4)">
+              <img src="{% static 'img/dish1.jpg'%}"
+                alt="Lamb Rack" class="gal-img"/>
+              <div class="gal-overlay">
+                <i class="fas fa-expand-alt"></i>
+                <span>Braised Lamb Rack</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Row 2 — 3 equal -->
+      <div class="col-12 col-sm-6 col-lg-4 gal-item" data-cat="food mains">
+        <div class="gal-wrap" onclick="openLightbox(5)">
+          <img src="{% static 'img/dish4.jpg'%}"
+            alt="Truffle Pasta" class="gal-img"/>
+          <div class="gal-overlay">
+            <i class="fas fa-expand-alt"></i>
+            <span>Black Truffle Pasta</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-12 col-sm-6 col-lg-4 gal-item" data-cat="food starters">
+        <div class="gal-wrap" onclick="openLightbox(6)">
+          <img src="{% static 'img/gallery3.jpg'%}"
+            alt="Salad Bowl" class="gal-img"/>
+          <div class="gal-overlay">
+            <i class="fas fa-expand-alt"></i>
+            <span>Garden Salad</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-12 col-sm-6 col-lg-4 gal-item" data-cat="food desserts">
+        <div class="gal-wrap" onclick="openLightbox(7)">
+          <img src="{% static 'img/gallery4.jpg'%}"
+            alt="Pizza" class="gal-img"/>
+          <div class="gal-overlay">
+            <i class="fas fa-expand-alt"></i>
+            <span>Chef's Special</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Row 3 — 4 equal -->
+      <div class="col-12 col-sm-6 col-lg-3 gal-item" data-cat="drinks">
+        <div class="gal-wrap" onclick="openLightbox(8)">
+          <img src="{% static 'img/gallery11.jpg'%}"
+            alt="Cocktail" class="gal-img"/>
+          <div class="gal-overlay">
+            <i class="fas fa-expand-alt"></i>
+            <span>Saffron Sling</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-12 col-sm-6 col-lg-3 gal-item" data-cat="interior">
+        <div class="gal-wrap" onclick="openLightbox(9)">
+          <img src="{% static 'img/gallery12.jpg'%}"
+            alt="Bar Area" class="gal-img"/>
+          <div class="gal-overlay">
+            <i class="fas fa-expand-alt"></i>
+            <span>The Bar</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-12 col-sm-6 col-lg-3 gal-item" data-cat="food mains">
+        <div class="gal-wrap" onclick="openLightbox(10)">
+          <img src="{% static 'img/gallery5.jpg'%}"
+            alt="Burger" class="gal-img"/>
+          <div class="gal-overlay">
+            <i class="fas fa-expand-alt"></i>
+            <span>Gourmet Burger</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-12 col-sm-6 col-lg-3 gal-item" data-cat="food desserts">
+        <div class="gal-wrap" onclick="openLightbox(11)">
+          <img src="{% static 'img/gallery14.jpg'%}"
+            alt="Dessert Board" class="gal-img"/>
+          <div class="gal-overlay">
+            <i class="fas fa-expand-alt"></i>
+            <span>Dessert Board</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Row 4 — large + small -->
+      <div class="col-12 col-lg-8 gal-item" data-cat="interior">
+        <div class="gal-wrap" onclick="openLightbox(12)">
+          <img src="{% static 'img/gallery15.jpg'%}"
+            alt="Fine Dining Table" class="gal-img"/>
+          <div class="gal-overlay">
+            <i class="fas fa-expand-alt"></i>
+            <span>Fine Dining Table Setup</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-12 col-lg-4 gal-item" data-cat="team">
+        <div class="gal-wrap" onclick="openLightbox(13)">
+          <img src="{% static 'img/chef2.jpg'%}"
+            alt="Head Chef" class="gal-img"/>
+          <div class="gal-overlay">
+            <i class="fas fa-expand-alt"></i>
+            <span>Head Chef Aryan</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Row 5 — 3 equal -->
+      <div class="col-12 col-sm-6 col-lg-4 gal-item" data-cat="food starters">
+        <div class="gal-wrap" onclick="openLightbox(14)">
+          <img src="{% static 'img/dish2.jpg'%}"
+            alt="Prawn Bisque" class="gal-img"/>
+          <div class="gal-overlay">
+            <i class="fas fa-expand-alt"></i>
+            <span>Tiger Prawn Bisque</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-12 col-sm-6 col-lg-4 gal-item" data-cat="drinks">
+        <div class="gal-wrap" onclick="openLightbox(15)">
+          <img src="{% static 'img/gallery13.jpg'%}"
+            alt="Food Spread" class="gal-img"/>
+          <div class="gal-overlay">
+            <i class="fas fa-expand-alt"></i>
+            <span>Chef's Tasting Spread</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-12 col-sm-6 col-lg-4 gal-item" data-cat="team">
+        <div class="gal-wrap" onclick="openLightbox(16)">
+          <img src="{% static 'img/chef3.jpg'%}"
+            alt="Sous Chef" class="gal-img"/>
+          <div class="gal-overlay">
+            <i class="fas fa-expand-alt"></i>
+            <span>Sous Chef Neha</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Row 6 — 2 + 1 wide -->
+      <div class="col-12 col-sm-6 col-lg-3 gal-item" data-cat="food desserts">
+        <div class="gal-wrap" onclick="openLightbox(17)">
+          <img src="{% static 'img/gallery7.jpg'%}"
+            alt="Food Flat Lay" class="gal-img"/>
+          <div class="gal-overlay">
+            <i class="fas fa-expand-alt"></i>
+            <span>Breakfast Platter</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-12 col-sm-6 col-lg-3 gal-item" data-cat="food starters">
+        <div class="gal-wrap" onclick="openLightbox(18)">
+          <img src="{% static 'img/gallery18.jpg'%}"
+            alt="French Toast" class="gal-img"/>
+          <div class="gal-overlay">
+            <i class="fas fa-expand-alt"></i>
+            <span>Sweet Starter</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-12 col-lg-6 gal-item" data-cat="interior">
+        <div class="gal-wrap" onclick="openLightbox(19)">
+          <img src="{% static 'img/chef4.jpg'%}"
+            alt="Kitchen" class="gal-img"/>
+          <div class="gal-overlay">
+            <i class="fas fa-expand-alt"></i>
+            <span>Live Open Kitchen</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Row 7 — 3 equal -->
+      <div class="col-12 col-sm-6 col-lg-4 gal-item" data-cat="food mains">
+        <div class="gal-wrap" onclick="openLightbox(20)">
+          <img src="{% static 'img/gallery16.jpg'%}"
+            alt="Healthy Bowl" class="gal-img"/>
+          <div class="gal-overlay">
+            <i class="fas fa-expand-alt"></i>
+            <span>Grain Bowl</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-12 col-sm-6 col-lg-4 gal-item" data-cat="drinks">
+        <div class="gal-wrap" onclick="openLightbox(21)">
+          <img src="{% static 'img/gallery17.jpg'%}"
+            alt="Pasta" class="gal-img"/>
+          <div class="gal-overlay">
+            <i class="fas fa-expand-alt"></i>
+            <span>Penne Arrabiata</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-12 col-sm-6 col-lg-4 gal-item" data-cat="team">
+        <div class="gal-wrap" onclick="openLightbox(22)">
+          <img src="{% static 'img/chef.jpg'%}"
+            alt="Team at work" class="gal-img"/>
+          <div class="gal-overlay">
+            <i class="fas fa-expand-alt"></i>
+            <span>Kitchen Team</span>
+          </div>
+        </div>
+      </div>
+
+    </div><!-- /.row galleryGrid -->
+
+    <!-- Photo count Row -->
+    <div class="row mt-4">
+      <div class="col-12 text-center">
+        <p style="color:#666; font-size:13px; margin:0;">
+          Showing <span id="photoCount" style="color:#e07b39; font-weight:600;">23</span> photos
+        </p>
+      </div>
+    </div>
+
+  </div>
+</div>
+    </div>
+</div>
+
+
+<!-- ==========================================
+     LIGHTBOX
+========================================== -->
+<div class="row">
+    <div class="col-sm-12 p-0">
+        <div class="lightbox" id="lightbox" onclick="closeLightboxOnBg(event)">
+  <div class="lightbox-inner">
+    <button class="lb-close" onclick="closeLightbox()">
+      <i class="fas fa-times"></i>
+    </button>
+    <button class="lb-prev" onclick="changeLb(-1)">
+      <i class="fas fa-chevron-left"></i>
+    </button>
+    <button class="lb-next" onclick="changeLb(1)">
+      <i class="fas fa-chevron-right"></i>
+    </button>
+    <img id="lbImg" src="" alt=""/>
+    <div class="lightbox-caption">
+      <strong id="lbTitle"></strong>
+      <span id="lbCounter"></span>
+    </div>
+  </div>
+</div>
+    </div>
+</div>
+
+
+<script>
+
+  /* ===== ALL IMAGES DATA for lightbox ===== */
+  var allImages = [
+    { src: 'https://images.unsplash.com/photo-1414235077428-338989a2e8c0?w=1200&q=85', title: 'Signature Platter' },
+    { src: 'https://images.unsplash.com/photo-1565958011703-44f9829ba187?w=1200&q=85', title: 'Prawn Ceviche' },
+    { src: 'https://images.unsplash.com/photo-1488477181946-6428a0291777?w=1200&q=85', title: 'Rose Pavlova' },
+    { src: 'https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?w=1200&q=85', title: 'Dining Area' },
+    { src: 'https://images.unsplash.com/photo-1546833999-b9f581a1996d?w=1200&q=85', title: 'Braised Lamb Rack' },
+    { src: 'https://images.unsplash.com/photo-1473093226555-0af3cf89dcc8?w=1200&q=85', title: 'Black Truffle Pasta' },
+    { src: 'https://images.unsplash.com/photo-1540189549336-e6e99c3679fe?w=1200&q=85', title: 'Garden Salad' },
+    { src: 'https://images.unsplash.com/photo-1565299624946-b28f40a0ae38?w=1200&q=85', title: "Chef's Special" },
+    { src: 'https://images.unsplash.com/photo-1514362545857-3bc16c4c7d1b?w=1200&q=85', title: 'Saffron Sling' },
+    { src: 'https://images.unsplash.com/photo-1555396273-367ea4eb4db5?w=1200&q=85', title: 'The Bar' },
+    { src: 'https://images.unsplash.com/photo-1600803907087-f56d462fd26b?w=1200&q=85', title: 'Gourmet Burger' },
+    { src: 'https://images.unsplash.com/photo-1551024506-0bccd828d307?w=1200&q=85', title: 'Dessert Board' },
+    { src: 'https://images.unsplash.com/photo-1559329007-40df8a9345d8?w=1200&q=85', title: 'Fine Dining Table Setup' },
+    { src: 'https://images.unsplash.com/photo-1577219491135-ce391730fb2c?w=1200&q=85', title: 'Head Chef Aryan' },
+    { src: 'https://images.unsplash.com/photo-1534422298391-e4f8c172dddb?w=1200&q=85', title: 'Tiger Prawn Bisque' },
+    { src: 'https://images.unsplash.com/photo-1504674900247-0877df9cc836?w=1200&q=85', title: "Chef's Tasting Spread" },
+    { src: 'https://images.unsplash.com/photo-1607631568010-a87245c0daf8?w=1200&q=85', title: 'Sous Chef Neha' },
+    { src: 'https://images.unsplash.com/photo-1482049016688-2d3e1b311543?w=1200&q=85', title: 'Breakfast Platter' },
+    { src: 'https://images.unsplash.com/photo-1484723091739-30990ceef82f?w=1200&q=85', title: 'Sweet Starter' },
+    { src: 'https://images.unsplash.com/photo-1600565193348-f74bd3c7ccdf?w=1200&q=85', title: 'Live Open Kitchen' },
+    { src: 'https://images.unsplash.com/photo-1546069901-ba9599a7e63c?w=1200&q=85', title: 'Grain Bowl' },
+    { src: 'https://images.unsplash.com/photo-1563379091339-03b21ab4a4f8?w=1200&q=85', title: 'Penne Arrabiata' },
+    { src: 'https://images.unsplash.com/photo-1581299894007-aaa50297cf16?w=1200&q=85', title: 'Kitchen Team' },
+  ];
+
+  var currentIndex = 0;
+  var visibleIndexes = [];
+
+  /* build visible indexes from currently shown items */
+  function buildVisibleIndexes() {
+    visibleIndexes = [];
+    document.querySelectorAll('.gal-item:not(.hidden)').forEach(function(item) {
+      var idx = parseInt(item.querySelector('.gal-wrap').getAttribute('onclick').match(/\d+/)[0]);
+      visibleIndexes.push(idx);
+    });
+  }
+
+  /* open lightbox */
+  function openLightbox(index) {
+    buildVisibleIndexes();
+    currentIndex = visibleIndexes.indexOf(index);
+    if (currentIndex === -1) currentIndex = 0;
+    showLbImage();
+    document.getElementById('lightbox').classList.add('open');
+    document.body.style.overflow = 'hidden';
+  }
+
+  function showLbImage() {
+    var idx = visibleIndexes[currentIndex];
+    document.getElementById('lbImg').src = allImages[idx].src;
+    document.getElementById('lbTitle').textContent = allImages[idx].title;
+    document.getElementById('lbCounter').textContent = (currentIndex + 1) + ' / ' + visibleIndexes.length;
+  }
+
+  function changeLb(dir) {
+    currentIndex = (currentIndex + dir + visibleIndexes.length) % visibleIndexes.length;
+    showLbImage();
+  }
+
+  function closeLightbox() {
+    document.getElementById('lightbox').classList.remove('open');
+    document.body.style.overflow = '';
+  }
+
+  function closeLightboxOnBg(e) {
+    if (e.target === document.getElementById('lightbox')) {
+      closeLightbox();
+    }
+  }
+
+  /* keyboard nav */
+  document.addEventListener('keydown', function(e) {
+    if (!document.getElementById('lightbox').classList.contains('open')) return;
+    if (e.key === 'ArrowRight') changeLb(1);
+    if (e.key === 'ArrowLeft')  changeLb(-1);
+    if (e.key === 'Escape')     closeLightbox();
+  });
+
+
+  /* ===== FILTER TABS ===== */
+  document.querySelectorAll('.filter-btn').forEach(function(btn) {
+    btn.addEventListener('click', function() {
+
+      /* update active button */
+      document.querySelectorAll('.filter-btn').forEach(function(b) {
+        b.classList.remove('active');
+      });
+      this.classList.add('active');
+
+      var filter = this.getAttribute('data-filter');
+      var items  = document.querySelectorAll('.gal-item');
+      var count  = 0;
+
+      items.forEach(function(item) {
+        var cats = item.getAttribute('data-cat');
+        if (filter === 'all' || cats.indexOf(filter) !== -1) {
+          item.classList.remove('hidden');
+          count++;
+        } else {
+          item.classList.add('hidden');
+        }
+      });
+
+      document.getElementById('photoCount').textContent = count;
+    });
+  });
+
+
+  /* ===== NAVBAR SHRINK ===== */
+  window.addEventListener('scroll', function() {
+    var nav = document.querySelector('.navbar');
+    nav.style.padding = window.scrollY > 60 ? '8px 0' : '15px 0';
+  });
+
+</script>
+{% endblock %}

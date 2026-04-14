@@ -1,0 +1,1230 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>
+        {% block title%}
+
+        {% endblock %}
+    </title>
+    <link rel="stylesheet" href="{% static 'css/style.css'%}">
+    <link rel="stylesheet" href="{% static 'css/bootstrap.css'%}">
+
+    <!-- Bootstrap 5 -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet"/>
+
+  <!-- Font Awesome -->
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" rel="stylesheet"/>
+
+  <!-- Google Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+
+<style>
+    /* base starts */
+ /* ===== GENERAL ===== */
+    body {
+      font-family: 'Poppins', sans-serif;
+      background-color: #fff;
+      color: #333;
+    }
+
+    h1, h2, h3, h4 {
+      font-family: 'Playfair Display', serif;
+    }
+
+    a {
+      text-decoration: none;
+    }
+
+    .orange {
+      color: #e07b39;
+    }
+
+    .section-title {
+      font-size: 36px;
+      font-weight: 700;
+      margin-bottom: 10px;
+    }
+
+    .section-sub {
+      font-size: 14px;
+      color: #888;
+      margin-bottom: 40px;
+    }
+
+
+    /* ===== NAVBAR ===== */
+    .navbar {
+      background-color: #1a1a1a;
+      padding: 15px 0;
+      position: sticky;
+      top: 0;
+      z-index: 998;
+    }
+
+    .navbar .logo {
+      font-family: 'Playfair Display', serif;
+      font-size: 24px;
+      color: #e07b39;
+      font-weight: 700;
+    }
+
+    .navbar .logo span {
+      color: #fff;
+    }
+
+    .navbar .nav-link {
+      color: #ccc !important;
+      font-size: 13px;
+      font-weight: 500;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      margin: 0 5px;
+      transition: color 0.3s;
+    }
+
+    .navbar .nav-link:hover {
+      color: #e07b39 !important;
+    }
+
+    .btn-book {
+      background-color: #e07b39;
+      color: #fff;
+      padding: 8px 20px;
+      border-radius: 4px;
+      font-size: 13px;
+      font-weight: 600;
+      transition: background 0.3s;
+      border: none;
+      cursor: pointer;
+      font-family: 'Poppins', sans-serif;
+    }
+
+    .btn-book:hover {
+      background-color: #c9632a;
+      color: #fff;
+    }
+
+    .navbar-toggler {
+      border: 1px solid #e07b39;
+    }
+
+    /* ===================================================
+       BOOK A TABLE — MODAL CSS
+    =================================================== */
+
+    /* Dark overlay background */
+    .modal-overlay {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.78);
+      z-index: 9999;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+
+    /* Show when .open class is added */
+    .modal-overlay.open {
+      display: flex;
+    }
+
+    /* White modal box */
+    .modal-box {
+      background: #fff;
+      border-radius: 10px;
+      width: 100%;
+      max-width: 680px;
+      max-height: 90vh;
+      overflow-y: auto;
+      position: relative;
+      animation: modalSlideIn 0.3s ease;
+    }
+
+    @keyframes modalSlideIn {
+      from { opacity: 0; transform: translateY(-20px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Modal dark header */
+    .modal-head {
+      background: #1a1a1a;
+      padding: 22px 28px;
+      border-radius: 10px 10px 0 0;
+      position: relative;
+    }
+
+    .modal-head h4 {
+      font-family: 'Playfair Display', serif;
+      color: #fff;
+      font-size: 22px;
+      font-weight: 700;
+      margin: 0;
+    }
+
+    .modal-head p {
+      color: #aaa;
+      font-size: 13px;
+      margin: 5px 0 0;
+    }
+
+    /* Close button (X) */
+    .modal-close-btn {
+      position: absolute;
+      top: 16px;
+      right: 18px;
+      background: rgba(255, 255, 255, 0.1);
+      border: none;
+      color: #fff;
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      font-size: 15px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: background 0.3s;
+    }
+
+    .modal-close-btn:hover {
+      background: #e07b39;
+    }
+
+    /* Modal body padding */
+    .modal-body-pad {
+      padding: 24px 28px;
+    }
+
+    /* Modal footer padding */
+    .modal-foot-pad {
+      padding: 0 28px 26px;
+    }
+
+    /* Input / select / textarea inside modal */
+    .modal-body-pad label {
+      font-size: 11px;
+      font-weight: 600;
+      color: #555;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      margin-bottom: 6px;
+      display: block;
+    }
+
+    .modal-body-pad input,
+    .modal-body-pad select,
+    .modal-body-pad textarea {
+      background: #f7f7f7;
+      border: 1px solid #e0e0e0;
+      color: #333;
+      border-radius: 5px;
+      padding: 10px 13px;
+      font-size: 14px;
+      width: 100%;
+      font-family: 'Poppins', sans-serif;
+      outline: none;
+      transition: border-color 0.3s;
+    }
+
+    .modal-body-pad input:focus,
+    .modal-body-pad select:focus,
+    .modal-body-pad textarea:focus {
+      border-color: #e07b39;
+      background: #fff;
+    }
+
+    .modal-body-pad input::placeholder,
+    .modal-body-pad textarea::placeholder {
+      color: #bbb;
+    }
+
+    /* Submit button inside modal */
+    .modal-submit-btn {
+      background: #e07b39;
+      color: #fff;
+      border: none;
+      padding: 13px;
+      border-radius: 5px;
+      font-size: 14px;
+      font-weight: 600;
+      width: 100%;
+      cursor: pointer;
+      font-family: 'Poppins', sans-serif;
+      transition: background 0.3s;
+    }
+
+    .modal-submit-btn:hover {
+      background: #c9632a;
+    }
+
+    .modal-submit-btn.grey {
+      background: #666;
+    }
+
+    .modal-submit-btn.grey:hover {
+      background: #444;
+    }
+
+    /* Step indicator bar */
+    .step-bar {
+      display: flex;
+      align-items: center;
+      margin-bottom: 24px;
+    }
+
+    .step-item {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex: 1;
+    }
+
+    .step-circle {
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      background: #eee;
+      color: #aaa;
+      font-size: 12px;
+      font-weight: 600;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .step-circle.active {
+      background: #e07b39;
+      color: #fff;
+    }
+
+    .step-circle.done {
+      background: #28a745;
+      color: #fff;
+    }
+
+    .step-text {
+      font-size: 12px;
+      color: #aaa;
+      font-weight: 500;
+    }
+
+    .step-text.active {
+      color: #e07b39;
+      font-weight: 600;
+    }
+
+    .step-line {
+      flex: 1;
+      height: 1px;
+      background: #e8e8e8;
+      margin: 0 8px;
+    }
+
+    /* Guest counter +/- */
+    .guest-counter {
+      display: flex;
+      align-items: center;
+      border: 1px solid #e0e0e0;
+      border-radius: 5px;
+      overflow: hidden;
+      background: #f7f7f7;
+    }
+
+    .guest-counter button {
+      background: #efefef;
+      border: none;
+      width: 42px;
+      height: 42px;
+      font-size: 18px;
+      cursor: pointer;
+      color: #333;
+      flex-shrink: 0;
+      transition: background 0.2s;
+    }
+
+    .guest-counter button:hover {
+      background: #e07b39;
+      color: #fff;
+    }
+
+    .guest-counter span {
+      flex: 1;
+      text-align: center;
+      font-size: 15px;
+      font-weight: 600;
+      color: #333;
+    }
+
+    /* Time slot buttons */
+    .time-slots {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .time-slot-btn {
+      border: 1px solid #e0e0e0;
+      background: #f7f7f7;
+      color: #555;
+      padding: 7px 14px;
+      border-radius: 4px;
+      font-size: 13px;
+      font-family: 'Poppins', sans-serif;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    .time-slot-btn:hover,
+    .time-slot-btn.selected {
+      background: #e07b39;
+      border-color: #e07b39;
+      color: #fff;
+    }
+
+    /* Summary box (step 3) */
+    .summary-box {
+      background: #f9f4ef;
+      border-radius: 8px;
+      padding: 20px;
+      margin-bottom: 18px;
+    }
+
+    .summary-box h5 {
+      font-size: 15px;
+      font-weight: 600;
+      margin-bottom: 14px;
+      color: #333;
+    }
+
+    .summary-row {
+      display: flex;
+      justify-content: space-between;
+      padding: 8px 0;
+      border-bottom: 1px dashed #e5ddd3;
+      font-size: 13px;
+    }
+
+    .summary-row:last-child {
+      border-bottom: none;
+    }
+
+    .summary-row .skey {
+      color: #888;
+    }
+
+    .summary-row .sval {
+      font-weight: 600;
+      color: #333;
+    }
+
+    /* Success screen */
+    .modal-success {
+      display: none;
+      text-align: center;
+      padding: 44px 28px;
+    }
+
+    .modal-success i {
+      font-size: 58px;
+      color: #e07b39;
+      display: block;
+      margin-bottom: 18px;
+    }
+
+    .modal-success h4 {
+      font-size: 24px;
+      font-weight: 700;
+      margin-bottom: 10px;
+    }
+
+    .modal-success p {
+      color: #888;
+      font-size: 14px;
+      line-height: 1.7;
+      margin-bottom: 24px;
+    }
+    /* ===== FOOTER ===== */
+    .footer-section {
+      background-color: #0e0e0e;
+      padding: 70px 0 0;
+      border-top: 1px solid #222;
+    }
+
+    .footer-section .logo {
+      font-family: 'Playfair Display', serif;
+      font-size: 24px;
+      color: #e07b39;
+      font-weight: 700;
+      margin-bottom: 12px;
+    }
+
+    .footer-section .logo span {
+      color: #fff;
+    }
+
+    .footer-section p {
+      color: #777;
+      font-size: 13px;
+      line-height: 1.8;
+      font-weight: 300;
+    }
+
+    .footer-section h6 {
+      color: #e07b39;
+      font-size: 12px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 1.5px;
+      margin-bottom: 18px;
+      padding-bottom: 8px;
+      border-bottom: 1px solid #222;
+    }
+
+    .footer-section ul {
+      list-style: none;
+      padding: 0;
+    }
+
+    .footer-section ul li {
+      margin-bottom: 9px;
+    }
+
+    .footer-section ul li a {
+      color: #777;
+      font-size: 13px;
+      transition: color 0.3s;
+    }
+
+    .footer-section ul li a:hover {
+      color: #e07b39;
+    }
+
+    .footer-contact-item {
+      display: flex;
+      gap: 10px;
+      align-items: flex-start;
+      margin-bottom: 12px;
+    }
+
+    .footer-contact-item i {
+      color: #e07b39;
+      font-size: 13px;
+      margin-top: 3px;
+    }
+
+    .footer-contact-item span {
+      color: #777;
+      font-size: 13px;
+      line-height: 1.6;
+    }
+
+    .social-icons {
+      display: flex;
+      gap: 10px;
+      margin-top: 18px;
+    }
+
+    .social-icons a {
+      width: 36px;
+      height: 36px;
+      border: 1px solid #333;
+      color: #777;
+      border-radius: 4px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 14px;
+      transition: all 0.3s;
+    }
+
+    .social-icons a:hover {
+      background: #e07b39;
+      border-color: #e07b39;
+      color: #fff;
+    }
+
+    .footer-bottom {
+      border-top: 1px solid #1e1e1e;
+      margin-top: 50px;
+      padding: 18px 0;
+    }
+
+    .footer-bottom p {
+      margin: 0;
+      font-size: 12px;
+      color: #444;
+    }
+
+
+/* base ends */
+</style>
+</head>
+
+<body>
+    <div class="container-fluid">
+        <!-- nav Start -->
+        <div class="row ">
+            <div class="col-sm-12 p-0">
+                <nav class="navbar navbar-expand-lg">
+                    <div class="container-fluid px-4">
+                        <div class="row w-100 align-items-center">
+
+                            <div class="col-6 col-lg-2">
+                                <a href="{% url 'index'%}" class="logo">Saffron<span> & Smoke</span></a>
+                            </div>
+
+                            <div class="col-6 d-lg-none text-end">
+                                <button class="navbar-toggler" type="button" data-bs-toggle="collapse"
+                                    data-bs-target="#navMenu">
+                                    <span class="navbar-toggler-icon"></span>
+                                </button>
+                            </div>
+
+                            <div class="col-12 col-lg-10">
+                                <div class="collapse navbar-collapse" id="navMenu">
+                                    <div class="row w-100 align-items-center py-2 py-lg-0">
+                                        <!-- links start -->
+                                        <div class="col-12 col-lg-9">
+                                            <ul class="navbar-nav justify-content-lg-center">
+                                                <li class="nav-item"><a class="nav-link" href="{% url 'index'%}">Home</a></li>
+                                                <li class="nav-item"><a class="nav-link" href="{% url 'menu' %}">Menu</a></li>
+                                                <li class="nav-item"><a class="nav-link" href="{% url 'about'%}">About</a>
+                                                </li>
+                                                <li class="nav-item"><a class="nav-link" href="{% url 'gallery'%}">Gallery</a>
+                                                </li>
+                                                <li class="nav-item"><a class="nav-link" href="{% url 'contact'%}">Contact</a>
+                                                </li>
+                                                <li class="nav-item"><a class="nav-link" href="{% url 'login'%}">Login</a>
+                                                </li>
+                                                <li class="nav-item"><a class="nav-link" href="{% url 'register'%}">Register</a>
+                                                </li>
+                                                <li class="nav-item"><a class="nav-link" href="{% url 'tables'%}">Tables</a>
+                                                </li>
+                                            </ul>
+                                        </div>
+                                        <!-- Book a Table → opens modal -->
+                                        <div class="col-12 col-lg-3 text-lg-end mt-2 mt-lg-0">
+                                            <button class="btn-book" onclick="openModal()">
+                                                Book a Table
+                                            </button>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                        </div>
+                    </div>
+                </nav>
+            </div>
+        </div>
+        <!-- nav Ends -->
+        {% block content %}
+
+        {% endblock %}
+
+
+        <!-- footer start -->
+        <div class="row">
+            <div class="ccol-sm-12 p-0">
+                <div class="footer-section" id="contact">
+            <div class="container-fluid px-4">
+
+                <div class="row g-5">
+
+                    <!-- Brand Column -->
+                    <div class="col-12 col-sm-6 col-lg-4">
+                        <div class="logo">Saffron<span> & Smoke</span></div>
+                        <p class="mt-2">A sanctuary for those who believe that a great meal is one of life's finest
+                            pleasures. Rooted in craft, driven by passion.</p>
+                        <div class="social-icons">
+                            <a href="#"><i class="fab fa-instagram"></i></a>
+                            <a href="#"><i class="fab fa-facebook-f"></i></a>
+                            <a href="#"><i class="fab fa-twitter"></i></a>
+                            <a href="#"><i class="fab fa-youtube"></i></a>
+                        </div>
+                    </div>
+
+                    <!-- Quick Links Column -->
+                    <div class="col-6 col-sm-3 col-lg-2">
+                        <h6>Quick Links</h6>
+                        <ul>
+                            <li><a href="#home"><i class="fas fa-chevron-right me-1" style="font-size:10px;"></i>
+                                    Home</a></li>
+                            <li><a href="#about"><i class="fas fa-chevron-right me-1" style="font-size:10px;"></i> About
+                                    Us</a></li>
+                            <li><a href="#menu"><i class="fas fa-chevron-right me-1" style="font-size:10px;"></i> Our
+                                    Menu</a></li>
+                            <li><a href="#gallery"><i class="fas fa-chevron-right me-1" style="font-size:10px;"></i>
+                                    Gallery</a></li>
+                            <li><a href="#reservation"><i class="fas fa-chevron-right me-1" style="font-size:10px;"></i>
+                                    Reservations</a></li>
+                        </ul>
+                    </div>
+
+                    <!-- Contact Column -->
+                    <div class="col-12 col-sm-6 col-lg-3">
+                        <h6>Contact Us</h6>
+                        <div class="footer-contact-item">
+                            <i class="fas fa-location-dot"></i>
+                            <span>12 Hazratganj, Lucknow<br>Uttar Pradesh — 226001</span>
+                        </div>
+                        <div class="footer-contact-item">
+                            <i class="fas fa-phone"></i>
+                            <span>+91 522 400 7890</span>
+                        </div>
+                        <div class="footer-contact-item">
+                            <i class="fas fa-envelope"></i>
+                            <span>reserve@saffronandsmoke.in</span>
+                        </div>
+                    </div>
+
+                    <!-- Hours Column -->
+                    <div class="col-12 col-sm-6 col-lg-3">
+                        <h6>Opening Hours</h6>
+                        <div class="hours-row"><span class="day">Mon – Thu</span><span class="time">12PM – 11PM</span>
+                        </div>
+                        <div class="hours-row"><span class="day">Fri – Sat</span><span class="time">12PM – 12AM</span>
+                        </div>
+                        <div class="hours-row"><span class="day">Sunday</span><span class="time">11AM – 10PM</span>
+                        </div>
+                        <div class="hours-row"><span class="day">Holidays</span><span class="time">By Appointment</span>
+                        </div>
+                        <!-- Footer Book a Table button → opens modal -->
+                        <button onclick="openModal()" class="btn-orange d-inline-block mt-3"
+                            style="font-size:13px; padding:9px 20px; border:none; cursor:pointer;">
+                            <i class="fas fa-calendar me-2"></i> Book a Table
+                        </button>
+                    </div>
+
+                </div>
+
+            </div>
+
+            <!-- Footer Bottom Row -->
+            <div class="footer-bottom mt-4">
+                <div class="container-fluid px-4">
+                    <div class="row">
+                        <div class="col-12 col-md-6">
+                            <p>© 2024 Saffron & Smoke. All rights reserved.</p>
+                        </div>
+                        <div class="col-12 col-md-6 text-md-end">
+                            <p>Privacy Policy &nbsp;·&nbsp; Terms of Service</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+            </div>
+        </div>
+        <!-- footer end -->
+
+        <!-- modals start -->
+        <div class="modal-overlay" id="bookTableModal" onclick="closeBgClick(event)">
+            <div class="modal-box">
+
+                <!-- ── Header ── -->
+                <div class="modal-head">
+                    <h4><i class="fas fa-calendar-check me-2" style="color:#e07b39;"></i> Book a Table</h4>
+                    <p>Reserve your spot — we'll confirm within 2 hours</p>
+                    <button class="modal-close-btn" onclick="closeModal()">
+                        <i class="fas fa-times"></i>
+                    </button>
+                </div>
+
+                <!-- ══════════════════════════
+         STEP 1 — Date, Guests, Time
+    ══════════════════════════ -->
+                <div id="step1">
+                    <div class="modal-body-pad">
+
+                        <!-- Step bar -->
+                        <div class="step-bar">
+                            <div class="step-item">
+                                <div class="step-circle active">1</div>
+                                <span class="step-text active">Date & Time</span>
+                            </div>
+                            <div class="step-line"></div>
+                            <div class="step-item">
+                                <div class="step-circle">2</div>
+                                <span class="step-text">Your Details</span>
+                            </div>
+                            <div class="step-line"></div>
+                            <div class="step-item">
+                                <div class="step-circle">3</div>
+                                <span class="step-text">Confirm</span>
+                            </div>
+                        </div>
+
+                        <div class="row g-3">
+
+                            <!-- Date -->
+                            <div class="col-12 col-sm-6">
+                                <label><i class="fas fa-calendar me-1" style="color:#e07b39;"></i> Date</label>
+                                <input type="date" id="inp-date" />
+                            </div>
+
+                            <!-- Guests counter -->
+                            <div class="col-12 col-sm-6">
+                                <label><i class="fas fa-users me-1" style="color:#e07b39;"></i> Number of Guests</label>
+                                <div class="guest-counter">
+                                    <button type="button" onclick="changeGuests(-1)">&#8722;</button>
+                                    <span id="guestNum">2</span>
+                                    <button type="button" onclick="changeGuests(1)">&#43;</button>
+                                </div>
+                            </div>
+
+                            <!-- Time slots -->
+                            <div class="col-12">
+                                <label><i class="fas fa-clock me-1" style="color:#e07b39;"></i> Select Time Slot</label>
+                                <div class="time-slots">
+                                    <button type="button" class="time-slot-btn" onclick="pickTime(this)">12:00
+                                        PM</button>
+                                    <button type="button" class="time-slot-btn" onclick="pickTime(this)">01:00
+                                        PM</button>
+                                    <button type="button" class="time-slot-btn" onclick="pickTime(this)">02:00
+                                        PM</button>
+                                    <button type="button" class="time-slot-btn selected" onclick="pickTime(this)">07:00
+                                        PM</button>
+                                    <button type="button" class="time-slot-btn" onclick="pickTime(this)">08:00
+                                        PM</button>
+                                    <button type="button" class="time-slot-btn" onclick="pickTime(this)">09:00
+                                        PM</button>
+                                    <button type="button" class="time-slot-btn" onclick="pickTime(this)">10:00
+                                        PM</button>
+                                </div>
+                            </div>
+
+                            <!-- Occasion -->
+                            <div class="col-12">
+                                <label><i class="fas fa-gift me-1" style="color:#e07b39;"></i> Occasion
+                                    (Optional)</label>
+                                <select id="inp-occasion">
+                                    <option value="">Select Occasion</option>
+                                    <option>Birthday Celebration</option>
+                                    <option>Anniversary</option>
+                                    <option>Business Dinner</option>
+                                    <option>Date Night</option>
+                                    <option>Family Gathering</option>
+                                    <option>Just Dining</option>
+                                </select>
+                            </div>
+
+                        </div>
+                    </div>
+                    <div class="modal-foot-pad">
+                        <button class="modal-submit-btn" onclick="goTo(2)">
+                            Next — Your Details <i class="fas fa-arrow-right ms-2"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- ══════════════════════════
+         STEP 2 — Personal Details
+    ══════════════════════════ -->
+                <div id="step2" style="display:none;">
+                    <div class="modal-body-pad">
+
+                        <!-- Step bar -->
+                        <div class="step-bar">
+                            <div class="step-item">
+                                <div class="step-circle done">&#10003;</div>
+                                <span class="step-text">Date & Time</span>
+                            </div>
+                            <div class="step-line"></div>
+                            <div class="step-item">
+                                <div class="step-circle active">2</div>
+                                <span class="step-text active">Your Details</span>
+                            </div>
+                            <div class="step-line"></div>
+                            <div class="step-item">
+                                <div class="step-circle">3</div>
+                                <span class="step-text">Confirm</span>
+                            </div>
+                        </div>
+
+                        <div class="row g-3">
+
+                            <div class="col-12 col-sm-6">
+                                <label><i class="fas fa-user me-1" style="color:#e07b39;"></i> First Name</label>
+                                <input type="text" id="inp-fname" placeholder="Arjun" />
+                            </div>
+
+                            <div class="col-12 col-sm-6">
+                                <label><i class="fas fa-user me-1" style="color:#e07b39;"></i> Last Name</label>
+                                <input type="text" id="inp-lname" placeholder="Sharma" />
+                            </div>
+
+                            <div class="col-12 col-sm-6">
+                                <label><i class="fas fa-phone me-1" style="color:#e07b39;"></i> Phone Number</label>
+                                <input type="tel" id="inp-phone" placeholder="+91 98765 43210" />
+                            </div>
+
+                            <div class="col-12 col-sm-6">
+                                <label><i class="fas fa-envelope me-1" style="color:#e07b39;"></i> Email Address</label>
+                                <input type="email" id="inp-email" placeholder="arjun@email.com" />
+                            </div>
+
+                            <div class="col-12">
+                                <label><i class="fas fa-comment me-1" style="color:#e07b39;"></i> Special Requests
+                                    (Optional)</label>
+                                <textarea id="inp-requests" rows="3"
+                                    placeholder="Dietary needs, seating preference, decoration..."></textarea>
+                            </div>
+
+                        </div>
+                    </div>
+                    <div class="modal-foot-pad">
+                        <div class="row g-2">
+                            <div class="col-4">
+                                <button class="modal-submit-btn grey" onclick="goTo(1)">
+                                    <i class="fas fa-arrow-left me-1"></i> Back
+                                </button>
+                            </div>
+                            <div class="col-8">
+                                <button class="modal-submit-btn" onclick="goTo(3)">
+                                    Review Booking <i class="fas fa-arrow-right ms-1"></i>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- ══════════════════════════
+         STEP 3 — Review & Confirm
+    ══════════════════════════ -->
+                <div id="step3" style="display:none;">
+                    <div class="modal-body-pad">
+
+                        <!-- Step bar -->
+                        <div class="step-bar">
+                            <div class="step-item">
+                                <div class="step-circle done">&#10003;</div>
+                                <span class="step-text">Date & Time</span>
+                            </div>
+                            <div class="step-line"></div>
+                            <div class="step-item">
+                                <div class="step-circle done">&#10003;</div>
+                                <span class="step-text">Your Details</span>
+                            </div>
+                            <div class="step-line"></div>
+                            <div class="step-item">
+                                <div class="step-circle active">3</div>
+                                <span class="step-text active">Confirm</span>
+                            </div>
+                        </div>
+
+                        <!-- Summary box -->
+                        <div class="summary-box">
+                            <h5><i class="fas fa-clipboard-list me-2" style="color:#e07b39;"></i> Booking Summary</h5>
+                            <div class="summary-row">
+                                <span class="skey"><i class="fas fa-calendar me-2"></i> Date</span>
+                                <span class="sval" id="sum-date">—</span>
+                            </div>
+                            <div class="summary-row">
+                                <span class="skey"><i class="fas fa-clock me-2"></i> Time</span>
+                                <span class="sval" id="sum-time">—</span>
+                            </div>
+                            <div class="summary-row">
+                                <span class="skey"><i class="fas fa-users me-2"></i> Guests</span>
+                                <span class="sval" id="sum-guests">—</span>
+                            </div>
+                            <div class="summary-row">
+                                <span class="skey"><i class="fas fa-gift me-2"></i> Occasion</span>
+                                <span class="sval" id="sum-occasion">—</span>
+                            </div>
+                            <div class="summary-row">
+                                <span class="skey"><i class="fas fa-user me-2"></i> Name</span>
+                                <span class="sval" id="sum-name">—</span>
+                            </div>
+                            <div class="summary-row">
+                                <span class="skey"><i class="fas fa-phone me-2"></i> Phone</span>
+                                <span class="sval" id="sum-phone">—</span>
+                            </div>
+                            <div class="summary-row">
+                                <span class="skey"><i class="fas fa-envelope me-2"></i> Email</span>
+                                <span class="sval" id="sum-email">—</span>
+                            </div>
+                        </div>
+
+                        <!-- Note -->
+                        <div
+                            style="background:#fff3ec; border-left:3px solid #e07b39; border-radius:0 6px 6px 0; padding:11px 15px;">
+                            <p style="font-size:13px; color:#666; margin:0; line-height:1.6;">
+                                <i class="fas fa-info-circle me-2" style="color:#e07b39;"></i>
+                                We'll send a confirmation to your email within 2 hours. Free cancellation up to 24 hours
+                                before your booking.
+                            </p>
+                        </div>
+
+                    </div>
+                    <div class="modal-foot-pad">
+                        <div class="row g-2">
+                            <div class="col-4">
+                                <button class="modal-submit-btn grey" onclick="goTo(2)">
+                                    <i class="fas fa-arrow-left me-1"></i> Back
+                                </button>
+                            </div>
+                            <div class="col-8">
+                                <button class="modal-submit-btn" onclick="confirmBooking()">
+                                    <i class="fas fa-check me-2"></i> Confirm Reservation
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- ══════════════════════════
+         SUCCESS SCREEN
+    ══════════════════════════ -->
+                <div class="modal-success" id="successScreen">
+                    <i class="fas fa-circle-check"></i>
+                    <h4>Reservation Confirmed!</h4>
+                    <p>
+                        Thank you! Your table has been booked at <strong>Saffron & Smoke</strong>.<br>
+                        A confirmation will be sent to your email shortly.
+                    </p>
+                    <button class="modal-submit-btn" onclick="closeModal()"
+                        style="max-width:180px; margin:0 auto; display:block;">
+                        Done
+                    </button>
+                </div>
+
+            </div>
+        </div>
+        <!-- modals end  -->
+    </div>
+    
+    
+
+    <script src="{% static 'mainapp/js/bootstrap.bundle.js'%}"></script>
+    <!-- Bootstrap JS -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script>
+    /* ===================================================
+     MODAL FUNCTIONS
+  =================================================== */
+
+  var totalGuests  = 2;
+  var chosenTime   = '07:00 PM';
+
+  /* Open modal */
+  function openModal() {
+    document.getElementById('bookTableModal').classList.add('open');
+    document.body.style.overflow = 'hidden';
+    // Set today as default date, disable past dates
+    var today = new Date().toISOString().split('T')[0];
+    document.getElementById('inp-date').min   = today;
+    document.getElementById('inp-date').value = today;
+  }
+
+  /* Close modal */
+  function closeModal() {
+    document.getElementById('bookTableModal').classList.remove('open');
+    document.body.style.overflow = '';
+    // Reset back to step 1 after 300ms
+    setTimeout(function() {
+      showStep(1);
+      document.getElementById('successScreen').style.display = 'none';
+      document.getElementById('step1').style.display = 'block';
+    }, 300);
+  }
+
+  /* Close when clicking the dark background */
+  function closeBgClick(e) {
+    if (e.target === document.getElementById('bookTableModal')) {
+      closeModal();
+    }
+  }
+
+  /* Close on Escape key */
+  document.addEventListener('keydown', function(e) {
+    if (e.key === 'Escape') closeModal();
+  });
+
+  /* Guest counter */
+  function changeGuests(dir) {
+    totalGuests = Math.max(1, Math.min(20, totalGuests + dir));
+    document.getElementById('guestNum').textContent = totalGuests;
+  }
+
+  /* Time slot selection */
+  function pickTime(btn) {
+    document.querySelectorAll('.time-slot-btn').forEach(function(b) {
+      b.classList.remove('selected');
+    });
+    btn.classList.add('selected');
+    chosenTime = btn.textContent.trim();
+  }
+
+  /* Show only the current step */
+  function showStep(n) {
+    document.getElementById('step1').style.display = n === 1 ? 'block' : 'none';
+    document.getElementById('step2').style.display = n === 2 ? 'block' : 'none';
+    document.getElementById('step3').style.display = n === 3 ? 'block' : 'none';
+  }
+
+  /* Go to step number */
+  function goTo(n) {
+    showStep(n);
+    // If going to step 3, fill summary
+    if (n === 3) {
+      var rawDate = document.getElementById('inp-date').value;
+      var niceDate = rawDate
+        ? new Date(rawDate + 'T00:00:00').toLocaleDateString('en-IN', { day: 'numeric', month: 'long', year: 'numeric' })
+        : '—';
+      var occasion = document.getElementById('inp-occasion').value || 'Not specified';
+      var fname    = document.getElementById('inp-fname').value  || '—';
+      var lname    = document.getElementById('inp-lname').value  || '';
+      document.getElementById('sum-date').textContent    = niceDate;
+      document.getElementById('sum-time').textContent    = chosenTime;
+      document.getElementById('sum-guests').textContent  = totalGuests + (totalGuests === 1 ? ' Person' : ' People');
+      document.getElementById('sum-occasion').textContent = occasion;
+      document.getElementById('sum-name').textContent    = fname + ' ' + lname;
+      document.getElementById('sum-phone').textContent   = document.getElementById('inp-phone').value || '—';
+      document.getElementById('sum-email').textContent   = document.getElementById('inp-email').value || '—';
+    }
+    // Scroll modal back to top
+    document.querySelector('.modal-box').scrollTop = 0;
+  }
+
+  /* Final confirm → show success screen */
+  function confirmBooking() {
+    document.getElementById('step3').style.display        = 'none';
+    document.getElementById('successScreen').style.display = 'block';
+    document.querySelector('.modal-box').scrollTop = 0;
+  }
+/* ===== NAVBAR SHRINK ON SCROLL ===== */
+  window.addEventListener('scroll', function() {
+    var nav = document.querySelector('.navbar');
+    if (window.scrollY > 60) {
+      nav.style.padding = '8px 0';
+    } else {
+      nav.style.padding = '15px 0';
+    }
+  });
+
+  /* ===== MENU TAB SWITCHER ===== */
+  const menuData = {
+    starters: {
+      col1: { title: "Starters", sub: "Light beginnings", items: [
+        { name: "Tiger Prawn Bisque",     desc: "Saffron cream, charred prawns, micro herbs",      price: "₹950"   },
+        { name: "Smoked Burrata",         desc: "Heirloom tomato, basil oil, toasted pine nuts",   price: "₹750"   },
+        { name: "Chicken Liver Parfait",  desc: "Brioche, fig chutney, pickled walnuts",           price: "₹820"   },
+        { name: "Spiced Lamb Kofta",      desc: "Mint yoghurt, pomegranate molasses, flatbread",   price: "₹890"   },
+      ]},
+      col2: { title: "Small Plates", sub: "Made for sharing", items: [
+        { name: "Scallop Ceviche",        desc: "Tiger's milk, aji amarillo, crispy corn",         price: "₹1,100" },
+        { name: "Wild Mushroom Arancini", desc: "Porcini, truffle mayo, shaved pecorino",          price: "₹680"   },
+        { name: "Tuna Tataki",            desc: "Ponzu, sesame, pickled radish, wasabi cream",     price: "₹1,250" },
+        { name: "Beetroot Carpaccio",     desc: "Whipped goat cheese, candied walnuts",            price: "₹620"   },
+      ]}
+    },
+    mains: {
+      col1: { title: "From the Land", sub: "Meat & poultry", items: [
+        { name: "Saffron Braised Lamb",   desc: "Pomegranate jus, za'atar crust, celeriac purée", price: "₹1,850" },
+        { name: "Smoked Duck Breast",     desc: "Cherry gastrique, dauphinoise, watercress",      price: "₹1,650" },
+        { name: "Chicken Ballotine",      desc: "Mushroom duxelles, truffle velouté, haricots",   price: "₹1,400" },
+        { name: "Wagyu Beef Tenderloin",  desc: "Bordelaise, bone marrow butter, truffle fries",  price: "₹3,200" },
+      ]},
+      col2: { title: "From the Sea", sub: "Fish & vegetarian", items: [
+        { name: "Black Truffle Pasta",    desc: "Hand-rolled pappardelle, aged butter, parmesan", price: "₹1,450" },
+        { name: "Sea Bass en Papillote",  desc: "Fennel, capers, charmoula, baby potatoes",       price: "₹1,750" },
+        { name: "Lobster Thermidor",      desc: "Classic sauce, gruyère, brandy, pomme purée",    price: "₹2,800" },
+        { name: "Mushroom Risotto",       desc: "Arborio, porcini, black garlic, grana padano",   price: "₹1,100" },
+      ]}
+    },
+    desserts: {
+      col1: { title: "Desserts", sub: "A sweet finale", items: [
+        { name: "Rose & Cardamom Pavlova",desc: "Rose cream, lychee, pistachio crumble",          price: "₹690"   },
+        { name: "Dark Chocolate Délice",  desc: "Salted caramel, cocoa nib, gold leaf",           price: "₹750"   },
+        { name: "Saffron Panna Cotta",    desc: "Mango coulis, almond tuile, mint",               price: "₹620"   },
+        { name: "Crème Brûlée",          desc: "Vanilla bean, berries, almond financier",         price: "₹580"   },
+      ]},
+      col2: { title: "Petit Fours", sub: "With your coffee", items: [
+        { name: "Chocolate Truffles",     desc: "Dark 72%, sea salt, three varieties",            price: "₹480"   },
+        { name: "Madeleine Selection",    desc: "Lemon, pistachio, rose & vanilla",               price: "₹420"   },
+        { name: "Cheese Board",           desc: "Three artisan cheeses, fig jam, crackers",       price: "₹980"   },
+        { name: "Coffee & Digestif",      desc: "Espresso, petit fours, house liqueur",           price: "₹650"   },
+      ]}
+    },
+    drinks: {
+      col1: { title: "Cocktails", sub: "Craft bar programme", items: [
+        { name: "Saffron Sling",          desc: "Gin, saffron syrup, lemon, elderflower",         price: "₹680"   },
+        { name: "Smoke & Mirrors",        desc: "Mezcal, charcoal, pineapple, chilli salt",       price: "₹720"   },
+        { name: "Rose Garden",            desc: "Vodka, rose, lychee, prosecco",                  price: "₹650"   },
+        { name: "Old Fashioned",          desc: "Bourbon, Demerara, Angostura, orange",           price: "₹750"   },
+      ]},
+      col2: { title: "Non-Alcoholic", sub: "Equally crafted", items: [
+        { name: "Spiced Lassi",           desc: "Yoghurt, cardamom, rose, black salt",            price: "₹280"   },
+        { name: "Hibiscus Cooler",        desc: "Hibiscus, ginger, mint, lime soda",              price: "₹240"   },
+        { name: "Mango Shrub",            desc: "Raw mango, chaat masala, sparkling water",       price: "₹260"   },
+        { name: "Jasmine Iced Tea",       desc: "Cold brew, honey, lemon",                        price: "₹220"   },
+      ]}
+    }
+  };
+
+  function buildItems(items) {
+    return items.map(i => `
+      <div class="menu-item">
+        <div>
+          <h6>${i.name}</h6>
+          <p>${i.desc}</p>
+        </div>
+        <span class="mprice">${i.price}</span>
+      </div>
+    `).join('');
+  }
+
+  function renderMenu(tab) {
+    const d = menuData[tab];
+    document.getElementById('menuGrid').innerHTML = `
+      <div class="col-12 col-lg-6">
+        <h4 style="font-size:22px; font-weight:600; margin-bottom:4px;">${d.col1.title}</h4>
+        <p style="font-size:13px; color:#999; margin-bottom:20px;">${d.col1.sub}</p>
+        ${buildItems(d.col1.items)}
+      </div>
+      <div class="col-12 col-lg-6">
+        <h4 style="font-size:22px; font-weight:600; margin-bottom:4px;">${d.col2.title}</h4>
+        <p style="font-size:13px; color:#999; margin-bottom:20px;">${d.col2.sub}</p>
+        ${buildItems(d.col2.items)}
+      </div>
+    `;
+  }
+
+  document.querySelectorAll('.menu-tab-btn').forEach(function(btn) {
+    btn.addEventListener('click', function() {
+      document.querySelectorAll('.menu-tab-btn').forEach(function(b) {
+        b.classList.remove('active');
+      });
+      this.classList.add('active');
+      renderMenu(this.getAttribute('data-tab'));
+    });
+  });
+
+  renderMenu('starters');
+
+
+  /* ===== COUNTDOWN TIMER ===== */
+  var target = new Date(Date.now() + 7 * 86400000 + 14 * 3600000 + 32 * 60000);
+
+  setInterval(function() {
+    var diff = target - Date.now();
+    if (diff <= 0) return;
+    document.getElementById('cd-d').textContent = String(Math.floor(diff / 86400000)).padStart(2, '0');
+    document.getElementById('cd-h').textContent = String(Math.floor(diff % 86400000 / 3600000)).padStart(2, '0');
+    document.getElementById('cd-m').textContent = String(Math.floor(diff % 3600000 / 60000)).padStart(2, '0');
+    document.getElementById('cd-s').textContent = String(Math.floor(diff % 60000 / 1000)).padStart(2, '0');
+  }, 1000);
+
+
+</script>
+</body>
+
+</html>

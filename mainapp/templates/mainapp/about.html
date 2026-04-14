@@ -1,0 +1,629 @@
+{% extends 'mainapp/base.html'%}
+{% load static %}
+{% block title %}
+    Restro-home
+{% endblock %}
+{% load static %}
+{% block content%}
+<style>
+    /* ===== PAGE BANNER ===== */
+    .page-banner {
+      background-image: url('https://images.unsplash.com/photo-1600565193348-f74bd3c7ccdf?w=1600&q=80');
+      background-size: cover;
+      background-position: center;
+      padding: 100px 0;
+      position: relative;
+    }
+
+    .page-banner::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.65);
+    }
+
+    .page-banner .container-fluid {
+      position: relative;
+      z-index: 1;
+    }
+
+    .page-banner h1 {
+      color: #fff;
+      font-size: 52px;
+      font-weight: 700;
+      margin-bottom: 12px;
+    }
+
+    .page-banner h1 span {
+      color: #e07b39;
+    }
+
+    .breadcrumb {
+      background: transparent;
+      padding: 0;
+      margin: 0;
+    }
+
+    .breadcrumb-item a {
+      color: #e07b39;
+      font-size: 14px;
+    }
+
+    .breadcrumb-item.active {
+      color: #ccc;
+      font-size: 14px;
+    }
+
+    .breadcrumb-item + .breadcrumb-item::before {
+      color: #888;
+    }
+
+
+</style>
+
+
+<!-- ==========================================
+     PAGE BANNER
+========================================== -->
+<div class="row">
+    <div class="col-sm-12 p-0">
+        <div class="page-banner">
+  <div class="container-fluid px-4">
+    <div class="row">
+      <div class="col-12">
+        <h1>About <span>Us</span></h1>
+        <nav aria-label="breadcrumb">
+          <ol class="breadcrumb">
+            <li class="breadcrumb-item"><a href="restaurant-homepage.html">Home</a></li>
+            <li class="breadcrumb-item active">About Us</li>
+          </ol>
+        </nav>
+      </div>
+    </div>
+  </div>
+</div>
+    </div>
+</div>
+
+
+<!-- ==========================================
+     1. OUR STORY
+========================================== -->
+<div class="row">
+    <div class="col-sm-12 p-0">
+        <div class="story-section">
+  <div class="container-fluid px-4">
+
+    <div class="row align-items-center g-5">
+
+      <!-- Image Column -->
+      <div class="col-12 col-lg-5">
+        <img
+          src="https://images.unsplash.com/photo-1581299894007-aaa50297cf16?w=800&q=80"
+          alt="Chef cooking"
+        />
+      </div>
+
+      <!-- Text Column -->
+      <div class="col-12 col-lg-7">
+        <p class="orange" style="font-size:13px; text-transform:uppercase; letter-spacing:2px; font-weight:500;">
+          <i class="fas fa-book-open me-2"></i> Our Story
+        </p>
+        <h2 class="section-title">Born From a Passion <span class="orange">for Food</span></h2>
+
+        <p>Saffron & Smoke was founded in 2012 by Chef Aryan Kapoor, whose culinary journey began in the bustling kitchens of Lyon and later took him through the vibrant food culture of Mumbai. What started as a dream to bring world-class fine dining to Lucknow has grown into one of India's most celebrated restaurants.</p>
+
+        <p>We believe that every meal is a memory. That's why every single dish on our menu is crafted with intention — from the locally sourced produce to the hand-selected spice blends that carry the heritage of Indian cuisine into modern fine dining.</p>
+
+        <p>Our kitchen is a live, open space where guests can watch the magic happen. We believe in transparency — in cooking, in sourcing, and in the relationships we build with our guests, farmers, and producers.</p>
+
+        <div class="row g-3 mt-2">
+          <div class="col-auto">
+            <a href="restaurant-homepage.html#menu" class="btn-orange">
+              <i class="fas fa-book-open me-2"></i> Explore Our Menu
+            </a>
+          </div>
+          <div class="col-auto">
+            <a href="restaurant-homepage.html#reservation" class="btn-outline-dark-custom">
+              <i class="fas fa-calendar me-2"></i> Book a Table
+            </a>
+          </div>
+        </div>
+      </div>
+
+    </div>
+
+  </div>
+</div>
+    </div>
+</div>
+
+
+<!-- ==========================================
+     2. STATS STRIP
+========================================== -->
+<div class="row">
+    <div class="col-sm-12 p-0">
+        <div class="stats-strip">
+  <div class="container-fluid px-4">
+
+    <div class="row text-center g-4">
+
+      <div class="col-6 col-md-3">
+        <div class="stat-box">
+          <h3>12+</h3>
+          <p>Years of Excellence</p>
+        </div>
+      </div>
+
+      <div class="col-6 col-md-3">
+        <div class="stat-box">
+          <h3>200+</h3>
+          <p>Dishes on Menu</p>
+        </div>
+      </div>
+
+      <div class="col-6 col-md-3">
+        <div class="stat-box">
+          <h3>15k+</h3>
+          <p>Happy Guests</p>
+        </div>
+      </div>
+
+      <div class="col-6 col-md-3">
+        <div class="stat-box">
+          <h3>3</h3>
+          <p>Michelin Stars</p>
+        </div>
+      </div>
+
+    </div>
+
+  </div>
+</div>
+    </div>
+</div>
+
+
+<!-- ==========================================
+     3. WHY CHOOSE US
+========================================== -->
+<div class="row">
+    <div class="col-sm-12 p-0">
+        <div class="why-section">
+  <div class="container-fluid px-4">
+
+    <!-- Heading Row -->
+    <div class="row justify-content-center text-center mb-5">
+      <div class="col-12 col-lg-6">
+        <p class="orange" style="font-size:13px; text-transform:uppercase; letter-spacing:2px; font-weight:500;">
+          <i class="fas fa-star me-2"></i> Why Choose Us
+        </p>
+        <h2 class="section-title">What Makes Us <span class="orange">Special</span></h2>
+        <p class="section-sub">We go beyond just serving food — we create experiences that last a lifetime.</p>
+      </div>
+    </div>
+
+    <!-- Cards Row -->
+    <div class="row g-4">
+
+      <div class="col-12 col-sm-6 col-lg-4">
+        <div class="why-card">
+          <div class="icon-box">
+            <i class="fas fa-leaf"></i>
+          </div>
+          <h5>Farm to Table</h5>
+          <p>We source 100% of our produce from local farms within 100 miles. Every vegetable, herb, and protein is seasonal and freshly delivered each morning.</p>
+        </div>
+      </div>
+
+      <div class="col-12 col-sm-6 col-lg-4">
+        <div class="why-card">
+          <div class="icon-box">
+            <i class="fas fa-fire"></i>
+          </div>
+          <h5>Live Open Kitchen</h5>
+          <p>Watch our chefs work their magic in our fully open live kitchen. We believe the process of cooking is just as beautiful as the final plate.</p>
+        </div>
+      </div>
+
+      <div class="col-12 col-sm-6 col-lg-4">
+        <div class="why-card">
+          <div class="icon-box">
+            <i class="fas fa-wine-glass"></i>
+          </div>
+          <h5>Curated Wine Cellar</h5>
+          <p>Our 600-label wine cellar is personally curated by our in-house sommelier. Every bottle is paired to complement our seasonal menu.</p>
+        </div>
+      </div>
+
+      <div class="col-12 col-sm-6 col-lg-4">
+        <div class="why-card">
+          <div class="icon-box">
+            <i class="fas fa-award"></i>
+          </div>
+          <h5>Award Winning</h5>
+          <p>We have been awarded 3 Michelin Stars consecutively from 2022 to 2024, making us one of the most recognised restaurants in South Asia.</p>
+        </div>
+      </div>
+
+      <div class="col-12 col-sm-6 col-lg-4">
+        <div class="why-card">
+          <div class="icon-box">
+            <i class="fas fa-globe"></i>
+          </div>
+          <h5>World-Class Technique</h5>
+          <p>Our head chef trained in Lyon, Paris, and Tokyo, bringing classical European techniques together with the rich heritage of Indian spices.</p>
+        </div>
+      </div>
+
+      <div class="col-12 col-sm-6 col-lg-4">
+        <div class="why-card">
+          <div class="icon-box">
+            <i class="fas fa-heart"></i>
+          </div>
+          <h5>Warm Hospitality</h5>
+          <p>Our team is trained to anticipate your every need. From your arrival to your last bite, we ensure every moment is comfortable and memorable.</p>
+        </div>
+      </div>
+
+    </div>
+
+  </div>
+</div>
+
+    </div>
+</div>
+
+<!-- ==========================================
+     4. OUR JOURNEY (TIMELINE)
+========================================== -->
+<div class="timeline-section">
+  <div class="container-fluid px-4">
+
+    <!-- Heading Row -->
+    <div class="row justify-content-center text-center mb-5">
+      <div class="col-12 col-lg-6">
+        <p class="orange" style="font-size:13px; text-transform:uppercase; letter-spacing:2px; font-weight:500;">
+          <i class="fas fa-route me-2"></i> Our Journey
+        </p>
+        <h2 class="section-title">How We <span class="orange">Grew</span></h2>
+        <p class="section-sub">From a small dream to an award-winning restaurant</p>
+      </div>
+    </div>
+
+    <!-- Timeline + Image Row -->
+    <div class="row align-items-center g-5">
+
+      <!-- Timeline Column -->
+      <div class="col-12 col-lg-7">
+
+        <div class="timeline-item">
+          <div class="timeline-year">2012</div>
+          <div class="timeline-content">
+            <h5>The Beginning</h5>
+            <p>Chef Aryan Kapoor opens Saffron & Smoke with just 12 tables in Hazratganj, Lucknow. The first menu had only 20 dishes, all sourced locally.</p>
+          </div>
+        </div>
+
+        <div class="timeline-item">
+          <div class="timeline-year">2015</div>
+          <div class="timeline-content">
+            <h5>First Recognition</h5>
+            <p>Featured in Condé Nast Traveller's "Top 50 Restaurants in India". Expanded the dining space to 40 tables and launched the live open kitchen concept.</p>
+          </div>
+        </div>
+
+        <div class="timeline-item">
+          <div class="timeline-year">2018</div>
+          <div class="timeline-content">
+            <h5>Wine Programme Launched</h5>
+            <p>Hired Master Sommelier Riya Mehra and built a dedicated 600-label wine cellar. Launched our signature cocktail menu with Indian-inspired flavours.</p>
+          </div>
+        </div>
+
+        <div class="timeline-item">
+          <div class="timeline-year">2020</div>
+          <div class="timeline-content">
+            <h5>Farm Partnership</h5>
+            <p>Launched our direct farm-to-table programme with 8 local farms across Uttar Pradesh. 100% of produce is now sourced within 100 miles of the restaurant.</p>
+          </div>
+        </div>
+
+        <div class="timeline-item">
+          <div class="timeline-year">2022</div>
+          <div class="timeline-content">
+            <h5>First Michelin Star</h5>
+            <p>Awarded our first Michelin Star — a landmark moment for the restaurant and for Lucknow's dining scene. The team celebrated with a special 10-course tasting menu.</p>
+          </div>
+        </div>
+
+        <div class="timeline-item">
+          <div class="timeline-year">2024</div>
+          <div class="timeline-content">
+            <h5>Three Michelin Stars</h5>
+            <p>Awarded three Michelin Stars, becoming one of only a handful of restaurants in India to achieve this recognition. Today we serve over 1,000 guests every week.</p>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- Image Column -->
+      <div class="col-12 col-lg-5 d-none d-lg-block">
+        <img
+          src="https://images.unsplash.com/photo-1414235077428-338989a2e8c0?w=700&q=80"
+          alt="Restaurant Journey"
+          class="timeline-img"
+        />
+      </div>
+
+    </div>
+
+  </div>
+</div>
+
+
+<!-- ==========================================
+     5. MEET THE TEAM
+========================================== -->
+<div class="row">
+    <div class="col-sm-12 p-0">
+        <div class="team-section">
+  <div class="container-fluid px-4">
+
+    <!-- Heading Row -->
+    <div class="row justify-content-center text-center mb-5">
+      <div class="col-12 col-lg-6">
+        <p class="orange" style="font-size:13px; text-transform:uppercase; letter-spacing:2px; font-weight:500;">
+          <i class="fas fa-users me-2"></i> Meet the Team
+        </p>
+        <h2 class="section-title">The People Behind <span class="orange">the Magic</span></h2>
+        <p class="section-sub">Passionate professionals dedicated to creating unforgettable experiences</p>
+      </div>
+    </div>
+
+    <!-- Team Cards Row -->
+    <div class="row g-4">
+
+      <div class="col-12 col-sm-6 col-lg-3">
+        <div class="team-card">
+          <img src="https://images.unsplash.com/photo-1577219491135-ce391730fb2c?w=500&q=80" alt="Head Chef"/ class="img-fluid">
+          <div class="team-body">
+            <h5>Aryan Kapoor</h5>
+            <div class="role"><i class="fas fa-hat-chef me-1"></i> Head Chef & Founder</div>
+            <p>Trained in Lyon and Tokyo, Aryan brings 18 years of culinary experience and a deep love for Indian spice heritage to every dish.</p>
+            <div class="team-social">
+              <a href="#"><i class="fab fa-instagram"></i></a>
+              <a href="#"><i class="fab fa-linkedin"></i></a>
+              <a href="#"><i class="fab fa-twitter"></i></a>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-12 col-sm-6 col-lg-3">
+        <div class="team-card">
+          <img src="https://images.unsplash.com/photo-1607631568010-a87245c0daf8?w=500&q=80" alt="Sous Chef"/ class="img-fluid">
+          <div class="team-body">
+            <h5>Ajay Sharma</h5>
+            <div class="role"><i class="fas fa-utensils me-1"></i> Sous Chef</div>
+            <p>Neha specialises in pastry and dessert arts, having trained at Le Cordon Bleu in Paris. She leads the dessert programme at Saffron & Smoke.</p>
+            <div class="team-social">
+              <a href="#"><i class="fab fa-instagram"></i></a>
+              <a href="#"><i class="fab fa-linkedin"></i></a>
+              <a href="#"><i class="fab fa-twitter"></i></a>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-12 col-sm-6 col-lg-3">
+        <div class="team-card">
+          <img src="https://images.unsplash.com/photo-1560250097-0b93528c311a?w=500&q=80" alt="Sommelier"/ class="img-fluid">
+          <div class="team-body">
+            <h5>Rohit Mehra</h5>
+            <div class="role"><i class="fas fa-wine-bottle me-1"></i> Head Sommelier</div>
+            <p>A certified Master Sommelier, Riya curates our 600-label cellar and personally crafts every wine pairing on the tasting menu.</p>
+            <div class="team-social">
+              <a href="#"><i class="fab fa-instagram"></i></a>
+              <a href="#"><i class="fab fa-linkedin"></i></a>
+              <a href="#"><i class="fab fa-twitter"></i></a>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-12 col-sm-6 col-lg-3">
+        <div class="team-card">
+          <img src="https://images.unsplash.com/photo-1573497019940-1c28c88b4f3e?w=500&q=80" alt="Manager"/ class="img-fluid">
+          <div class="team-body">
+            <h5>Neha Singh</h5>
+            <div class="role"><i class="fas fa-concierge-bell me-1"></i> Restaurant Manager</div>
+            <p>Vikram ensures every guest feels like a VIP. With 15 years in luxury hospitality, he leads our front-of-house team with grace and precision.</p>
+            <div class="team-social">
+              <a href="#"><i class="fab fa-instagram"></i></a>
+              <a href="#"><i class="fab fa-linkedin"></i></a>
+              <a href="#"><i class="fab fa-twitter"></i></a>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+
+  </div>
+</div>
+    </div>
+</div>
+
+
+<!-- ==========================================
+     6. AWARDS & RECOGNITION
+========================================== -->
+<div class="row">
+    <div class="col-sm-12 p-0">
+        <div class="awards-section">
+  <div class="container-fluid px-4">
+
+    <!-- Heading Row -->
+    <div class="row justify-content-center text-center mb-5">
+      <div class="col-12 col-lg-6">
+        <p class="orange" style="font-size:13px; text-transform:uppercase; letter-spacing:2px; font-weight:500;">
+          <i class="fas fa-trophy me-2"></i> Awards & Recognition
+        </p>
+        <h2 class="section-title" style="color:#fff;">Our <span class="orange">Achievements</span></h2>
+        <p class="section-sub">Recognition that inspires us to keep pushing boundaries</p>
+      </div>
+    </div>
+
+    <!-- Award Cards Row -->
+    <div class="row g-4">
+
+      <div class="col-12 col-sm-6 col-lg-3">
+        <div class="award-card">
+          <i class="fas fa-star"></i>
+          <h5>3 Michelin Stars</h5>
+          <p>Awarded three Michelin Stars for outstanding cuisine and service excellence</p>
+          <span class="year">2022 – 2024</span>
+        </div>
+      </div>
+
+      <div class="col-12 col-sm-6 col-lg-3">
+        <div class="award-card">
+          <i class="fas fa-trophy"></i>
+          <h5>Best Restaurant India</h5>
+          <p>Winner of the Times Food & Nightlife Award for Best Fine Dining Restaurant</p>
+          <span class="year">2023</span>
+        </div>
+      </div>
+
+      <div class="col-12 col-sm-6 col-lg-3">
+        <div class="award-card">
+          <i class="fas fa-wine-glass"></i>
+          <h5>Best Wine Programme</h5>
+          <p>Recognised by Wine Spectator for our exceptional cellar and sommelier service</p>
+          <span class="year">2022</span>
+        </div>
+      </div>
+
+      <div class="col-12 col-sm-6 col-lg-3">
+        <div class="award-card">
+          <i class="fas fa-leaf"></i>
+          <h5>Sustainable Restaurant</h5>
+          <p>Certified by the Green Restaurant Association for our farm-to-table and zero-waste practices</p>
+          <span class="year">2021</span>
+        </div>
+      </div>
+
+    </div>
+
+  </div>
+</div>
+    </div>
+</div>
+
+
+<!-- ==========================================
+     7. WHAT GUESTS SAY
+========================================== -->
+<div class="row">
+    <div class="col-sm-12 p-0">
+        <div class="testimonial-section">
+  <div class="container-fluid px-4">
+
+    <!-- Heading Row -->
+    <div class="row justify-content-center text-center mb-5">
+      <div class="col-12 col-lg-6">
+        <p class="orange" style="font-size:13px; text-transform:uppercase; letter-spacing:2px; font-weight:500;">
+          <i class="fas fa-quote-left me-2"></i> Guest Reviews
+        </p>
+        <h2 class="section-title">Loved by Food <span class="orange">Lovers</span></h2>
+        <p class="section-sub">Here's what our guests say about their experience</p>
+      </div>
+    </div>
+
+    <!-- Review Row -->
+    <div class="row g-4">
+
+      <div class="col-12 col-md-6 col-lg-4">
+        <div class="testimonial-quote">
+          <i class="fas fa-quote-left quote-icon"></i>
+          <div class="stars">
+            <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
+            <i class="fas fa-star"></i><i class="fas fa-star"></i>
+          </div>
+          <p>"The tasting menu was an absolutely transcendent experience. Each course told its own story, and the wine pairings were perfectly chosen. This is the finest restaurant I have visited in India."</p>
+          <div class="d-flex align-items-center">
+            <img src="https://i.pravatar.cc/100?img=5" alt="Priya"/>
+            <div>
+              <div class="name">Priya Mehra</div>
+              <div class="role">Food Critic, Gourmet India</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-12 col-md-6 col-lg-4">
+        <div class="testimonial-quote">
+          <i class="fas fa-quote-left quote-icon"></i>
+          <div class="stars">
+            <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
+            <i class="fas fa-star"></i><i class="fas fa-star"></i>
+          </div>
+          <p>"I have dined at many Michelin-starred restaurants around the world, but the warmth and personalised service at Saffron & Smoke sets it apart. Truly unforgettable from start to finish."</p>
+          <div class="d-flex align-items-center">
+            <img src="https://i.pravatar.cc/100?img=68" alt="Arjun"/>
+            <div>
+              <div class="name">Arjun Kapoor</div>
+              <div class="role">Travel Writer, Condé Nast</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-12 col-md-6 col-lg-4">
+        <div class="testimonial-quote">
+          <i class="fas fa-quote-left quote-icon"></i>
+          <div class="stars">
+            <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
+            <i class="fas fa-star"></i><i class="fas fa-star-half-alt"></i>
+          </div>
+          <p>"Every visit feels like coming home. The staff remember your preferences, the food never disappoints, and the ambience is always perfect. Saffron & Smoke is Lucknow's crown jewel."</p>
+          <div class="d-flex align-items-center">
+            <img src="https://i.pravatar.cc/100?img=44" alt="Sunita"/>
+            <div>
+              <div class="name">Sunita Rao</div>
+              <div class="role">Loyal Guest since 2015</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+
+  </div>
+</div>
+    </div>
+</div>
+
+<script>
+    
+  /* Highlight today's day automatically */
+  var days = ['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'];
+  var today = days[new Date().getDay()];
+  var rows = document.querySelectorAll('.hours-table tr');
+  rows.forEach(function(row) {
+    var badge = row.querySelector('.today-badge');
+    if (badge) badge.remove();
+    row.classList.remove('today-row');
+    var dayCell = row.querySelector('.day-name');
+    if (dayCell && dayCell.textContent.trim().startsWith(today)) {
+      row.classList.add('today-row');
+      var span = document.createElement('span');
+      span.className = 'today-badge';
+      span.textContent = 'Today';
+      dayCell.appendChild(span);
+    }
+  });
+</script>
+{% endblock %}

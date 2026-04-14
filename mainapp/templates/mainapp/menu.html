@@ -1,0 +1,80 @@
+{% extends 'mainapp/base.html'%}
+{% load static %}
+{% block title %}
+    Restro-home
+{% endblock %}
+{% load static %}
+{% block content%}
+
+
+ {% if messages %}
+        {% for message in messages %}
+            <div class="alert alert-{{ message.tags }} alert-dismissible fade show" role="alert">
+                {{ message }}
+                <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+            </div>
+        {% endfor %}
+    {% endif %}
+    
+    <style>
+.menu-img {
+    width: 70px;
+    height: 70px;
+    border-radius: 12px;
+    object-fit: cover;
+}
+
+.food-name {
+    font-size: 18px;
+    font-weight: 600;
+}
+
+.food-desc {
+    font-size: 14px;
+    color: #777;
+}
+
+.price-line {
+    font-size: 15px;
+    font-weight: 500;
+    color: #e67e22;
+}
+</style>
+
+
+<div class="container mt-5">
+
+    {% for food in foods %}
+    <div class="row align-items-center py-3 border-bottom">
+
+        <!-- LEFT SIDE (col-8) -->
+        <div class="col-sm-8 d-flex align-items-center gap-3 mx-auto">
+
+            <!-- Image -->
+            {% if food.image %}
+                <img src="{{ food.image.url }}" class="menu-img">
+            {% else %}
+                <img src="{% static 'default-food.jpg' %}" class="menu-img">
+            {% endif %}
+
+            <!-- Text -->
+            <div class="ms-5">
+                <div class="food-name">{{ food.name }}</div>
+                <div class="food-desc">{{ food.description }}</div>
+            </div>
+
+              {% for v in food.foodvariant_set.all %}
+                <div class="price-line ms-3">
+                    {{ v.type|title }} Plate - ₹{{ v.price }}
+                </div>
+              
+            {% endfor %}
+
+        </div>
+    </div>
+    {% endfor %}
+
+</div>
+
+
+{% endblock %}

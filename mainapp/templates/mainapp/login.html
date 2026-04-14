@@ -1,0 +1,37 @@
+{% extends 'mainapp/base.html'%}
+{% load static %}
+{% block title %}
+    Restro-home
+{% endblock %}
+{% load static %}
+{% block content%}
+<div class="container py-5">
+    {% if messages %}
+        {% for message in messages %}
+            <div class="alert alert-{{ message.tags }} alert-dismissible fade show" role="alert">
+                {{ message }}
+                <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+            </div>
+        {% endfor %}
+    {% endif %}
+    <div class="row">
+        <div class="col-md-6 offset-md-3">
+            <h2 class="text-center">Login</h2>
+            <form method="post" action="{% url 'login' %}">
+                {% csrf_token %}
+                <div class="form-group  mb-3">
+                    <label for="username">Username</label>
+                    <input type="text" class="form-control" id="username" name="username" required>     
+                </div>
+                <div class="form-group
+                    mb-3">
+                    <label for="password">Password</label>
+                    <input type="password" class="form-control" id="password" name="password" required>
+                </div>
+                <button type="submit" class="btn btn-primary w-100">Login</button>
+               </form>
+        </div>
+    </div>
+</div>
+
+{% endblock %}

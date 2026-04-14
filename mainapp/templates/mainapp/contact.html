@@ -1,0 +1,495 @@
+{% extends 'mainapp/base.html'%}
+{% load static %}
+{% block title %}
+    Restro-home
+{% endblock %}
+{% load static %}
+{% block content%}
+
+
+<!-- ==========================================
+     PAGE BANNER
+========================================== -->
+<div class="row">
+    <div class="col-sm-12 p-0">
+        <div class="page-banner">
+  <div class="container-fluid px-4">
+    <div class="row">
+      <div class="col-12">
+        <h1>Contact <span>Us</span></h1>
+        <nav aria-label="breadcrumb">
+          <ol class="breadcrumb">
+            <li class="breadcrumb-item"><a href="restaurant-homepage.html">Home</a></li>
+            <li class="breadcrumb-item active">Contact Us</li>
+          </ol>
+        </nav>
+      </div>
+    </div>
+  </div>
+</div>
+    </div>
+</div>
+
+
+<!-- ==========================================
+     1. CONTACT INFO CARDS
+========================================== -->
+<div class="row">
+    <div class="col-sm-12 p-0">
+        <div class="contact-info-section">
+  <div class="container-fluid px-4">
+
+    <!-- Heading Row -->
+    <div class="row justify-content-center text-center mb-5">
+      <div class="col-12 col-lg-6">
+        <p class="orange" style="font-size:13px; text-transform:uppercase; letter-spacing:2px; font-weight:500;">
+          <i class="fas fa-paper-plane me-2"></i> Get In Touch
+        </p>
+        <h2 class="section-title">We'd Love to <span class="orange">Hear From You</span></h2>
+        <p class="section-sub">Whether it's a reservation, a special event, or just a question — we're always here to help.</p>
+      </div>
+    </div>
+
+    <!-- Info Cards Row -->
+    <div class="row g-4">
+
+      <div class="col-12 col-sm-6 col-lg-3">
+        <div class="info-card">
+          <div class="icon-box">
+            <i class="fas fa-location-dot"></i>
+          </div>
+          <h5>Our Location</h5>
+          <p>12 Hazratganj, Lucknow<br>Uttar Pradesh — 226001<br>India</p>
+        </div>
+      </div>
+
+      <div class="col-12 col-sm-6 col-lg-3">
+        <div class="info-card">
+          <div class="icon-box">
+            <i class="fas fa-phone"></i>
+          </div>
+          <h5>Call Us</h5>
+          <p>
+            <a href="tel:+915224007890">+91 522 400 7890</a><br>
+            <a href="tel:+919876543210">+91 98765 43210</a><br>
+            <span style="font-size:12px; color:#bbb;">Mon – Sun, 10AM – 11PM</span>
+          </p>
+        </div>
+      </div>
+
+      <div class="col-12 col-sm-6 col-lg-3">
+        <div class="info-card">
+          <div class="icon-box">
+            <i class="fas fa-envelope"></i>
+          </div>
+          <h5>Email Us</h5>
+          <p>
+            <a href="mailto:reserve@saffronandsmoke.in">reserve@saffronandsmoke.in</a><br>
+            <a href="mailto:info@saffronandsmoke.in">info@saffronandsmoke.in</a><br>
+            <span style="font-size:12px; color:#bbb;">We reply within 24 hours</span>
+          </p>
+        </div>
+      </div>
+
+      <div class="col-12 col-sm-6 col-lg-3">
+        <div class="info-card">
+          <div class="icon-box">
+            <i class="fas fa-share-nodes"></i>
+          </div>
+          <h5>Follow Us</h5>
+          <p style="margin-bottom:14px;">Stay updated with our latest dishes, events and offers</p>
+          <div class="d-flex justify-content-center gap-3">
+            <a href="#"><i class="fab fa-instagram" style="font-size:20px;"></i></a>
+            <a href="#"><i class="fab fa-facebook-f" style="font-size:20px;"></i></a>
+            <a href="#"><i class="fab fa-twitter" style="font-size:20px;"></i></a>
+            <a href="#"><i class="fab fa-youtube" style="font-size:20px;"></i></a>
+          </div>
+        </div>
+      </div>
+
+    </div>
+
+  </div>
+</div>
+    </div>
+</div>
+
+
+<!-- ==========================================
+     2. CONTACT FORM + MAP
+========================================== -->
+<div class="row">
+    <div class="col-sm-12 p-0">
+        <div class="contact-form-section">
+  <div class="container-fluid px-4">
+
+    <div class="row g-5 align-items-start">
+
+      <!-- Form Column -->
+      <div class="col-12 col-lg-6">
+
+        <p class="orange" style="font-size:13px; text-transform:uppercase; letter-spacing:2px; font-weight:500;">
+          <i class="fas fa-envelope me-2"></i> Send a Message
+        </p>
+        <h2>Write to <span class="orange">Us</span></h2>
+        <p class="sub-text">Fill in the form below and our team will get back to you within 24 hours.</p>
+
+        <form>
+          <div class="row g-3">
+
+            <div class="col-12 col-sm-6">
+              <label>First Name</label>
+              <input type="text" placeholder="Arjun"/>
+            </div>
+
+            <div class="col-12 col-sm-6">
+              <label>Last Name</label>
+              <input type="text" placeholder="Sharma"/>
+            </div>
+
+            <div class="col-12 col-sm-6">
+              <label>Phone Number</label>
+              <input type="tel" placeholder="+91 98765 43210"/>
+            </div>
+
+            <div class="col-12 col-sm-6">
+              <label>Email Address</label>
+              <input type="email" placeholder="arjun@email.com"/>
+            </div>
+
+            <div class="col-12">
+              <label>Subject</label>
+              <select>
+                <option value="">Select a Subject</option>
+                <option>Table Reservation</option>
+                <option>Private Event Enquiry</option>
+                <option>Feedback / Complaint</option>
+                <option>Career / Jobs</option>
+                <option>Press & Media</option>
+                <option>General Enquiry</option>
+              </select>
+            </div>
+
+            <div class="col-12">
+              <label>Your Message</label>
+              <textarea rows="5" placeholder="Tell us how we can help you..."></textarea>
+            </div>
+
+            <div class="col-12">
+              <button type="submit" class="btn-orange w-100" style="padding:14px; font-size:15px;">
+                <i class="fas fa-paper-plane me-2"></i> Send Message
+              </button>
+            </div>
+
+          </div>
+        </form>
+
+      </div>
+
+      <!-- Map Column -->
+      <div class="col-12 col-lg-6">
+        <p class="orange" style="font-size:13px; text-transform:uppercase; letter-spacing:2px; font-weight:500;">
+          <i class="fas fa-map-location-dot me-2"></i> Find Us
+        </p>
+        <h2>Our <span class="orange">Location</span></h2>
+        <p class="sub-text">We are located in the heart of Hazratganj, Lucknow — easily accessible by road and metro.</p>
+
+        <div class="map-box">
+          <iframe
+            src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3559.4793836611376!2d80.94504431504407!3d26.850839883169296!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x399be2b3e6b84781%3A0x4f5c9b3cd30a2831!2sHazratganj%2C%20Lucknow%2C%20Uttar%20Pradesh!5e0!3m2!1sen!2sin!4v1620000000000!5m2!1sen!2sin"
+            allowfullscreen=""
+            loading="lazy">
+          </iframe>
+        </div>
+
+      </div>
+
+    </div>
+
+  </div>
+</div>
+    </div>
+</div>
+
+
+<!-- ==========================================
+     3. OPENING HOURS
+========================================== -->
+<div class="row">
+    <div class="col-sm-12 p-0">
+        <div class="hours-section">
+  <div class="container-fluid px-4">
+
+    <!-- Heading Row -->
+    <div class="row justify-content-center text-center mb-5">
+      <div class="col-12 col-lg-6">
+        <p class="orange" style="font-size:13px; text-transform:uppercase; letter-spacing:2px; font-weight:500;">
+          <i class="fas fa-clock me-2"></i> Timings
+        </p>
+        <h2 class="section-title" style="color:#fff;">Opening <span class="orange">Hours</span></h2>
+        <p class="section-sub">We are open 7 days a week for lunch and dinner</p>
+      </div>
+    </div>
+
+    <!-- Hours + Image Row -->
+    <div class="row g-5 align-items-center">
+
+      <!-- Hours Table Column -->
+      <div class="col-12 col-lg-6">
+        <table class="hours-table">
+          <tr>
+            <td class="day-name">
+              <i class="fas fa-circle-dot me-2 orange" style="font-size:10px;"></i> Monday
+            </td>
+            <td class="time-val">12:00 PM – 11:00 PM</td>
+          </tr>
+          <tr>
+            <td class="day-name">
+              <i class="fas fa-circle-dot me-2 orange" style="font-size:10px;"></i> Tuesday
+            </td>
+            <td class="time-val">12:00 PM – 11:00 PM</td>
+          </tr>
+          <tr>
+            <td class="day-name">
+              <i class="fas fa-circle-dot me-2 orange" style="font-size:10px;"></i> Wednesday
+            </td>
+            <td class="time-val">12:00 PM – 11:00 PM</td>
+          </tr>
+          <tr>
+            <td class="day-name">
+              <i class="fas fa-circle-dot me-2 orange" style="font-size:10px;"></i> Thursday
+            </td>
+            <td class="time-val">12:00 PM – 11:00 PM</td>
+          </tr>
+          <tr class="today-row">
+            <td class="day-name">
+              <i class="fas fa-circle-dot me-2 orange" style="font-size:10px;"></i> Friday
+              <span class="today-badge">Today</span>
+            </td>
+            <td class="time-val">12:00 PM – 12:00 AM</td>
+          </tr>
+          <tr>
+            <td class="day-name">
+              <i class="fas fa-circle-dot me-2 orange" style="font-size:10px;"></i> Saturday
+            </td>
+            <td class="time-val">12:00 PM – 12:00 AM</td>
+          </tr>
+          <tr>
+            <td class="day-name">
+              <i class="fas fa-circle-dot me-2 orange" style="font-size:10px;"></i> Sunday
+            </td>
+            <td class="time-val">11:00 AM – 10:00 PM</td>
+          </tr>
+          <tr>
+            <td class="day-name">
+              <i class="fas fa-circle-dot me-2 orange" style="font-size:10px;"></i> Public Holidays
+            </td>
+            <td class="time-val">By Appointment Only</td>
+          </tr>
+        </table>
+
+        <!-- Note box -->
+        <div class="mt-4 p-3" style="background:rgba(224,123,57,0.1); border-left:3px solid #e07b39; border-radius:0 6px 6px 0;">
+          <p style="color:#ccc; font-size:13px; margin:0; line-height:1.7;">
+            <i class="fas fa-info-circle me-2" style="color:#e07b39;"></i>
+            Last orders are taken 45 minutes before closing. We recommend arriving at least 30 minutes before last order for the full dining experience.
+          </p>
+        </div>
+
+      </div>
+
+      <!-- Image Column -->
+      <div class="col-12 col-lg-6">
+        <img
+          src="https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?w=800&q=80"
+          alt="Restaurant Interior"
+          class="hours-img"
+        />
+      </div>
+
+    </div>
+
+  </div>
+</div>
+    </div>
+</div>
+
+
+<!-- ==========================================
+     4. FAQ
+========================================== -->
+<div class="row">
+    <div class="col-sm-12 p-0">
+        <div class="faq-section">
+  <div class="container-fluid px-4">
+
+    <!-- Heading Row -->
+    <div class="row justify-content-center text-center mb-5">
+      <div class="col-12 col-lg-6">
+        <p class="orange" style="font-size:13px; text-transform:uppercase; letter-spacing:2px; font-weight:500;">
+          <i class="fas fa-circle-question me-2"></i> FAQ
+        </p>
+        <h2 class="section-title">Frequently Asked <span class="orange">Questions</span></h2>
+        <p class="section-sub">Can't find your answer? Feel free to contact us directly.</p>
+      </div>
+    </div>
+
+    <!-- FAQ Row -->
+    <div class="row g-4">
+
+      <!-- Left Column FAQs -->
+      <div class="col-12 col-lg-6">
+        <div class="accordion" id="faqLeft">
+
+          <div class="accordion-item">
+            <h2 class="accordion-header">
+              <button class="accordion-button" type="button" data-bs-toggle="collapse" data-bs-target="#faq1">
+                <i class="fas fa-calendar-check me-2" style="color:#e07b39;"></i>
+                Do I need a reservation to dine?
+              </button>
+            </h2>
+            <div id="faq1" class="accordion-collapse collapse show" data-bs-parent="#faqLeft">
+              <div class="accordion-body">
+                Yes, we strongly recommend making a reservation, especially for weekends and public holidays. Walk-ins are welcome based on availability, but we cannot guarantee a table without prior booking. You can reserve online or call us directly.
+              </div>
+            </div>
+          </div>
+
+          <div class="accordion-item">
+            <h2 class="accordion-header">
+              <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faq2">
+                <i class="fas fa-users me-2" style="color:#e07b39;"></i>
+                Can I book for a large group or private event?
+              </button>
+            </h2>
+            <div id="faq2" class="accordion-collapse collapse" data-bs-parent="#faqLeft">
+              <div class="accordion-body">
+                Absolutely! We have a private dining room that can seat up to 30 guests. For groups of 10 or more, we offer customised menus. Please contact us at least 7 days in advance for large group bookings and private events.
+              </div>
+            </div>
+          </div>
+
+          <div class="accordion-item">
+            <h2 class="accordion-header">
+              <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faq3">
+                <i class="fas fa-leaf me-2" style="color:#e07b39;"></i>
+                Do you have vegetarian or vegan options?
+              </button>
+            </h2>
+            <div id="faq3" class="accordion-collapse collapse" data-bs-parent="#faqLeft">
+              <div class="accordion-body">
+                Yes! We have a dedicated vegetarian and vegan menu. Over 40% of our menu items are plant-based. We also accommodate gluten-free, nut-free, and other dietary requirements — just let us know when you book.
+              </div>
+            </div>
+          </div>
+
+          <div class="accordion-item">
+            <h2 class="accordion-header">
+              <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faq4">
+                <i class="fas fa-child me-2" style="color:#e07b39;"></i>
+                Is the restaurant child-friendly?
+              </button>
+            </h2>
+            <div id="faq4" class="accordion-collapse collapse" data-bs-parent="#faqLeft">
+              <div class="accordion-body">
+                Yes, children are welcome at Saffron & Smoke. We have a dedicated kids' menu and high chairs available on request. We recommend booking early evening slots for families with young children.
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+
+      <!-- Right Column FAQs -->
+      <div class="col-12 col-lg-6">
+        <div class="accordion" id="faqRight">
+
+          <div class="accordion-item">
+            <h2 class="accordion-header">
+              <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faq5">
+                <i class="fas fa-shirt me-2" style="color:#e07b39;"></i>
+                Is there a dress code?
+              </button>
+            </h2>
+            <div id="faq5" class="accordion-collapse collapse" data-bs-parent="#faqRight">
+              <div class="accordion-body">
+                We have a smart casual dress code for all guests. We kindly request no beachwear, sportswear, or flip-flops. For our tasting menu evenings on Friday and Saturday, we recommend formal or semi-formal attire.
+              </div>
+            </div>
+          </div>
+
+          <div class="accordion-item">
+            <h2 class="accordion-header">
+              <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faq6">
+                <i class="fas fa-car me-2" style="color:#e07b39;"></i>
+                Is parking available?
+              </button>
+            </h2>
+            <div id="faq6" class="accordion-collapse collapse" data-bs-parent="#faqRight">
+              <div class="accordion-body">
+                Yes, we have complimentary valet parking available for all guests. There is also a public parking lot within 200 metres of the restaurant. We are also accessible via the Hazratganj metro station, just a 5-minute walk away.
+              </div>
+            </div>
+          </div>
+
+          <div class="accordion-item">
+            <h2 class="accordion-header">
+              <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faq7">
+                <i class="fas fa-credit-card me-2" style="color:#e07b39;"></i>
+                What payment methods do you accept?
+              </button>
+            </h2>
+            <div id="faq7" class="accordion-collapse collapse" data-bs-parent="#faqRight">
+              <div class="accordion-body">
+                We accept all major credit and debit cards, UPI, net banking, and cash. We also accept American Express and Diners Club cards. Gift vouchers and Saffron & Smoke dining credits are also accepted.
+              </div>
+            </div>
+          </div>
+
+          <div class="accordion-item">
+            <h2 class="accordion-header">
+              <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faq8">
+                <i class="fas fa-ban me-2" style="color:#e07b39;"></i>
+                What is your cancellation policy?
+              </button>
+            </h2>
+            <div id="faq8" class="accordion-collapse collapse" data-bs-parent="#faqRight">
+              <div class="accordion-body">
+                Reservations can be cancelled or modified free of charge up to 24 hours before the booking time. Cancellations within 24 hours may incur a cancellation fee of ₹500 per person. For tasting menu bookings, 48 hours notice is required.
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+
+    </div>
+
+  </div>
+</div>
+    </div>
+</div>
+
+
+
+<script>
+    
+  /* Highlight today's day automatically */
+  var days = ['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'];
+  var today = days[new Date().getDay()];
+  var rows = document.querySelectorAll('.hours-table tr');
+  rows.forEach(function(row) {
+    var badge = row.querySelector('.today-badge');
+    if (badge) badge.remove();
+    row.classList.remove('today-row');
+    var dayCell = row.querySelector('.day-name');
+    if (dayCell && dayCell.textContent.trim().startsWith(today)) {
+      row.classList.add('today-row');
+      var span = document.createElement('span');
+      span.className = 'today-badge';
+      span.textContent = 'Today';
+      dayCell.appendChild(span);
+    }
+  });
+</script>
+{% endblock %}

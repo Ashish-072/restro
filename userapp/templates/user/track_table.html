@@ -1,0 +1,29 @@
+{% extends "user/userbase.html" %}
+{% load static %}
+
+{% block admin %}
+<table class="table">
+    <tr>
+        <th>Table Number</th>
+        <th>Capacity</th>
+        <th>Date</th>
+        <th>Time</th>
+    </tr>
+    {% for booking in bookings %}
+    <tr>
+        <td>{{ booking.table.table_number }}</td>
+        <td>{{ booking.table.capacity }}</td>
+        <td>{{ booking.date }}</td>
+        <td> <span class="text-dark fw-bold">{{ booking.reservation_start }} <span>-</span> {{ booking.reservation_end }}</span></td>
+    </tr>
+    {% empty %}
+    <tr>
+        <td colspan="4" class="text-center">No bookings found.</td>
+    </tr>
+
+    {% endfor %}
+</table>
+  
+
+
+{% endblock %}

@@ -1,0 +1,90 @@
+{% extends "user/userbase.html" %}
+{% load static %}
+
+{% block admin %}
+<style>
+        body {
+            background: linear-gradient(135deg, #a3a0db, #3b373e);
+            min-height: 100vh;
+        }
+
+        .booking-card {
+            max-width: 500px;
+            margin: auto;
+            margin-top: 80px;
+            padding: 30px;
+            border-radius: 20px;
+            background: rgba(255, 255, 255, 0.15);
+            backdrop-filter: blur(10px);
+            color: white;
+        }
+
+        label {
+            font-weight: 500;
+        }
+
+        .form-control, .form-select {
+            border-radius: 10px;
+        }
+
+        .btn-custom {
+            border-radius: 10px;
+            font-weight: 600;
+        }
+ 
+    </style>
+
+
+<!-- html -->
+ <div class="booking-card shadow-lg">
+    <h3 class="text-center mb-4">🍽️ Book Your Table</h3>
+
+    <form method="POST">
+        {% csrf_token %}
+
+        <!-- Table -->
+        <div class="mb-3">
+            <label>Select Table</label>
+            <select name="table" class="form-select" required>
+                <option value="">-- Choose Table --</option>
+                {% if tables %}
+                    {% for t in tables %}
+                        <option value="{{ t.id }}">
+                            Table {{ t.table_number }} ({{ t.capacity }} seats)
+                        </option>
+                    {% endfor %}
+                {% else %}
+                    <option value="">No tables available</option>   
+                {% endif %} 
+            </select>
+        </div>
+
+        <!-- Date -->
+        <div class="mb-3">
+            <label>Date</label>
+            <input type="date" name="date" class="form-control" required>
+        </div>
+
+        <!-- Reservation Start -->
+        <div class="mb-3">
+            <label>Reservation Start</label>
+            <input type="time" name="reservation_start" class="form-control" required>
+        </div>
+     <!-- Reservation End -->
+        <div class="mb-3">
+            <label>Reservation End</label>
+            <input type="time" name="reservation_end" class="form-control" required>
+        </div>
+
+        <!-- People -->
+        <div class="mb-3">
+            <label>No. of People</label>
+            <input type="number" name="people" class="form-control" min="1" required>
+        </div>
+        <!-- Submit -->
+        <button type="submit" class="btn btn-light w-100 btn-custom">
+            Confirm Booking 🚀
+        </button>
+    </form>
+</div>
+{% endblock %}
